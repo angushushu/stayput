@@ -3,7 +3,7 @@ import { csvToJson, formatJson, jsonToCsv } from '../../src/lib/data';
 import { parsePageRanges } from '../../src/lib/pages';
 import { generatePassword } from '../../src/lib/password';
 import { solve } from '../../src/lib/polynomial';
-import { toSrt } from '../../src/lib/subtitles';
+import { toSrt, wordsToCues } from '../../src/lib/subtitles';
 import { changeCase, countText, sortLines, splitPassages } from '../../src/lib/text';
 import { convertUnit } from '../../src/lib/units';
 
@@ -121,4 +121,13 @@ test('splits a text into passages without losing or cutting sentences', () => {
   expect(passages.every((passage) => passage.split(' ').length <= 80 && passage.endsWith('.'))).toBe(true);
   expect(passages.slice(1).join(' ')).toBe(long);
   expect(splitPassages(' \n ')).toEqual([]);
+});
+
+test('groups timed words into subtitles at sentence ends and pauses', () => {
+  const word = (text: string, start: number) => ({ text, start, end: start + 0.3 });
+  const cues = wordsToCues([word('Good', 0), word('morning.', 0.4), word('We', 1), word('start', 1.4), word('now', 4), word('你', 4.4), word('好', 4.8)]);
+  expect(cues.map((cue) => cue.text)).toEqual(['Good morning.', 'We start', 'now你好']);
+  expect(cues[0]).toMatchObject({ start: 0, end: 0.7 });
+  const long = Array.from({ length: 40 }, (_, i) => word('word', i * 0.35));
+  for (const cue of wordsToCues(long)) expect(cue.text.length).toBeLessThanOrEqual(85);
 });

@@ -15,6 +15,7 @@ export default defineConfig({
     { name: 'ai', testMatch: 'ai.spec.ts', timeout: 180_000,
       // A pretend microphone that plays the test recording.
       use: { permissions: ['microphone'], launchOptions: { args: [
+        '--enable-gpu', '--use-angle=d3d11', // The best models need the real graphics chip.
         '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', `--use-file-for-fake-audio-capture=${resolve('tests/fixtures/speech.wav')}`,
       ] } } },
   ],

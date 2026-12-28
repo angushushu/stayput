@@ -8,6 +8,7 @@ const { model } = Astro.props;
 ---
 <p>{model.explanation}</p>
 <dl class="facts">
+  <div><dt>Choice</dt><dd>{model.choice}</dd></div>
   <div><dt>Made by</dt><dd>{model.maker}, {model.released}</dd></div>
   <div><dt>Size</dt><dd>{model.size}</dd></div>
   <div><dt>License</dt><dd>{model.license}</dd></div>

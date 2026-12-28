@@ -1,0 +1,16 @@
+---
+interface Props {
+  best: string;
+  small: string;
+  /** The best model is too slow without graphics acceleration. */
+  needsGpu?: boolean;
+}
+const { best, small, needsGpu = false } = Astro.props;
+---
+<div class="field">
+  <label for="model">Model</label>
+  <select id="model" data-needs-gpu={needsGpu || undefined}>
+    <option value="best">Best ({best} download)</option>
+    <option value="small">Small ({small} download)</option>
+  </select>
+</div>

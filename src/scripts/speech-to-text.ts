@@ -1,11 +1,14 @@
 import { toSrt } from '../lib/subtitles';
 import { transcribe } from './ai-client';
 import { find, toolRoot, UserFacingError } from './dom';
+import { setupModelChoice } from './model-choice';
 import { setupWorkbench } from './workbench';
 
 const SAMPLE_RATE = 16_000;
 const root = toolRoot();
-const quality = find<HTMLSelectElement>(root, '#quality');
+const quality = setupModelChoice(root);
+/** Languages the best model knows. The small one knows them all. */
+const BEST_LANGUAGES = ['en', 'fr', 'de', 'it', 'es', 'pt', 'el', 'nl', 'pl', 'ar', 'vi', 'zh', 'ja', 'ko'];
 const language = find<HTMLSelectElement>(root, '#language');
 const button = find<HTMLButtonElement>(root, '#record');
 const recordStatus = find<HTMLElement>(root, '#record-status');
@@ -23,8 +26,12 @@ async function decodeAudio(file: File): Promise<Float32Array> {
 }
 
 const { add } = setupWorkbench(root, async (file, report) => {
+  const model = await quality();
+  if (model === 'best' && !BEST_LANGUAGES.includes(language.value)) {
+    throw new UserFacingError('The best model does not know this language. Choose the small model and try again.');
+  }
   const audio = await decodeAudio(file);
-  const { text, cues } = await transcribe({ audio, model: quality.value, language: language.value }, report);
+  const { text, cues } = await transcribe({ audio, quality: model, language: language.value }, report);
   if (!text) return { name: file.name, original: file, notes: ['No speech was found.'] };
   return {
     name: `${file.name.replace(/\.[^.]*$/, '')}.srt`,

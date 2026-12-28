@@ -18,8 +18,6 @@ export default defineConfig({
   vite: {
     build: { assetsInlineLimit: 0 },
     worker: { format: 'es' },
-    // The plain runtime is 14 MB. The WebGPU one is 27 MB, over the 25 MiB file limit on Cloudflare Pages.
-    resolve: { alias: { 'onnxruntime-web/webgpu': 'onnxruntime-web/wasm' } },
     optimizeDeps: { exclude: ['@huggingface/transformers', 'onnxruntime-web'] },
   },
 });

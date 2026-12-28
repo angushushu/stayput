@@ -11,7 +11,7 @@ Small open-source AI models and everyday tools that run entirely in the browser.
 | `npm test` | Unit tests with coverage (80% minimum) |
 | `npm run build` | Production build in `dist/` |
 | `npm run test:e2e` | Browser tests against `dist/` (build first; needs Chrome) |
-| `npm run test:ai` | Runs the real AI models in the browser (downloads about 200 MB) |
+| `npm run test:ai` | Runs the real AI models in the browser (downloads over 1 GB; needs a graphics chip) |
 
 ## Deploy
 
@@ -33,11 +33,14 @@ The workflow works out the address and base path itself, including for a custom 
 
 ## AI models
 
-Nothing loads until a tool is used. The runtime (14 MB) is served by this site and shared by every AI tool.
+Nothing loads until a tool is used. The runtime (4 to 7 MB, compressed) is served by this site.
+Each AI tool offers a best and a small model. Phones and devices without WebGPU start on the small one.
+
+`@huggingface/transformers` is fixed to a preview version, because Cohere Transcribe 2 needs it. Move to 4.4.0 when it is out.
 
 To add or change a model:
 
-1. Fix its exact version in `src/workers/ai.worker.ts`.
+1. Fix its exact version in `src/workers/ai.worker.ts` or `src/workers/ocr.worker.ts`.
 2. Describe it in `src/data/models.ts`. The model card on the tool page and the `/models/` page come from there.
 3. Run it, and write what really happened in `tested`. Update `LAST_TESTED`.
 4. Check that its license allows commercial use if the site is going to show ads.

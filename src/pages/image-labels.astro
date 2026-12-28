@@ -1,8 +1,10 @@
 ---
+import ModelChoice from '../components/ModelChoice.astro';
 import Workbench from '../components/Workbench.astro';
 import ToolPage from '../layouts/ToolPage.astro';
 ---
 <ToolPage slug="image-labels">
+  <div class="settings"><ModelChoice best="322 MB" small="15 MB" needsGpu /></div>
   <Workbench label="Choose images" hasExample />
 </ToolPage>
 <script>import '../scripts/image-labels';</script>

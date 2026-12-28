@@ -1,9 +1,11 @@
 ---
+import ModelChoice from '../components/ModelChoice.astro';
 import Workbench from '../components/Workbench.astro';
 import { href } from '../data/site';
 import ToolPage from '../layouts/ToolPage.astro';
 ---
 <ToolPage slug="image-to-text">
+  <div class="settings"><ModelChoice best="35 MB" small="5 MB" /></div>
   <Workbench label="Choose images" hasExample />
   <p slot="credit">Indra Tiny is used under the <a href={`${href()}licenses/indra-ocr.txt`}>Apache 2.0 license</a>.</p>
 </ToolPage>

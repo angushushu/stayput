@@ -196,6 +196,7 @@ test('reads text from an image without contacting another site', async ({ page }
   const hosts = new Set<string>();
   page.context().on('request', (request) => { if (request.url().startsWith('http')) hosts.add(new URL(request.url()).hostname); });
   await page.goto('/image-to-text/');
+  await page.getByLabel('Model').selectOption('small'); // Served by this site, so the test needs no download.
   const base64 = await page.evaluate(() => {
     const canvas = Object.assign(document.createElement('canvas'), { width: 800, height: 260 });
     const context = canvas.getContext('2d')!;
@@ -231,10 +232,11 @@ test('every page fits a phone, has its own title, and links correctly', async ({
 
 test('reads the example receipt and explains the model', async ({ page }) => {
   await page.goto('/image-to-text/');
+  await page.getByLabel('Model').selectOption('small'); // Served by this site, so the test needs no download.
   await page.getByRole('button', { name: 'Try an example' }).click();
   await expect(page.getByLabel('Text from receipt.png')).toHaveValue(/Sourdough loaf\s+6\.50[^]*TOTAL\s+14\.55/, { timeout: 30_000 });
   await expect(page.locator('.results img')).toBeVisible();
-  await page.getByRole('link', { name: 'See how it did in our tests' }).click();
+  await page.getByRole('link', { name: 'See how it did in our tests' }).last().click();
   await expect(page).toHaveURL(/\/models\/#indra-tiny$/);
   await page.locator('#indra-tiny').getByRole('link', { name: 'Try it: Image to text' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Image to text');

@@ -9,10 +9,10 @@ async function choose(page: Page, name: string, mimeType: string, buffer: Buffer
 }
 const tryExample = (page: Page) => page.getByRole('button', { name: 'Try an example' }).click();
 
-for (const quality of ['fast', 'accurate']) {
+for (const quality of ['best', 'small']) {
   test(`transcribes speech (${quality})`, async ({ page }) => {
     await page.goto('/speech-to-text/');
-    await page.getByLabel('Quality').selectOption(quality);
+    await page.getByLabel('Model').selectOption(quality);
     await choose(page, 'talk.wav', 'audio/wav', await readFile('tests/fixtures/speech.wav'));
     await expect(page.getByLabel('Text from talk.srt')).toHaveValue(/good morning.*meeting starts at (nine|9).*budget/i, LIMIT);
     const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Save subtitles' }).click()]);
@@ -29,8 +29,9 @@ test('transcribes a microphone recording', async ({ page }) => {
   await expect(page.getByLabel('Text from Recording.srt')).toHaveValue(/meeting|budget/i, LIMIT);
 });
 
-test('cuts a person out of a photo', async ({ page }) => {
+for (const quality of ['best', 'small']) test(`cuts a person out of a photo (${quality})`, async ({ page }) => {
   await page.goto('/remove-background/');
+  await page.getByLabel('Model').selectOption(quality);
   await tryExample(page);
   await expect(page.locator('.results img')).toBeVisible(LIMIT);
   const alpha = await page.locator('.results img').evaluate((image: HTMLImageElement) => {
@@ -52,8 +53,33 @@ test('transcribes the example and plays the original', async ({ page }) => {
   expect(await page.locator('.results audio').evaluate((audio: HTMLAudioElement) => audio.duration)).toBeCloseTo(11, 0);
 });
 
+test('describes a picture', async ({ page }) => {
+  await page.goto('/image-labels/');
+  await tryExample(page);
+  await expect(page.getByLabel('Text from cat.jpg')).toHaveValue(/\bcat\b[^]*[.!?]$/i, LIMIT);
+});
+
+test('reads Chinese on a tilted page', async ({ page }) => {
+  await page.goto('/image-to-text/');
+  const image = await page.evaluate(() => {
+    const canvas = Object.assign(document.createElement('canvas'), { width: 900, height: 500 });
+    const context = canvas.getContext('2d')!;
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, 900, 500);
+    context.rotate(0.15);
+    context.fillStyle = '#111';
+    context.font = '36px "Microsoft YaHei", sans-serif';
+    context.fillText('请在合同第三页签字并盖章', 120, 120);
+    context.fillText('Total due: $1,249.50 on 14 March', 120, 200);
+    return canvas.toDataURL().split(',')[1]!;
+  });
+  await choose(page, 'page.png', 'image/png', Buffer.from(image, 'base64'));
+  await expect(page.getByLabel('Text from page.png')).toHaveValue(/请在合同第三页签字并盖章[^]*Total due: \$1,249\.50 on 14 March/, LIMIT);
+});
+
 test('labels a picture', async ({ page }) => {
   await page.goto('/image-labels/');
+  await page.getByLabel('Model').selectOption('small');
   await tryExample(page);
   await expect(page.locator('.results')).toContainText(/tabby/i, LIMIT);
 });
@@ -67,6 +93,11 @@ test('finds a passage and a tool by meaning', async ({ page }) => {
 
   await tryExample(page);
   await expect(page.locator('.passages li').first()).toContainText('60 days of written notice', LIMIT);
+
+  await page.getByLabel('Your text').fill('El alquiler se paga el primer día de cada mes.\n\nSe permite un gato o un perro pequeño.\n\nEl propietario arregla la calefacción.');
+  await page.getByLabel('What are you looking for?').fill('Can I keep a pet?');
+  await page.getByRole('button', { name: 'Search' }).click();
+  await expect(page.locator('.passages li').first()).toContainText('gato', LIMIT);
 
   await page.goto('/');
   await page.getByRole('searchbox').fill('dictaphone');

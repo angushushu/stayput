@@ -14,8 +14,6 @@ export interface Tool {
   keywords: string;
   /** Icon name from lucide-static. */
   icon: string;
-  /** Size of the first download, for AI tools. */
-  download?: string;
   help: readonly { question: string; answer: string }[];
 }
 
@@ -27,10 +25,9 @@ export const TOOLS: readonly Tool[] = [
     title: 'Image to text: free private OCR in your browser',
     description: 'Extract text from screenshots, scans and photos of documents. The OCR model runs on your device, so the image is never uploaded.',
     keywords: 'ocr, extract text from picture, photo to text, screenshot, scan, read, copy text from image, jpg to text, receipt',
-    download: '15 MB',
     help: [
-      { question: 'What does it read well?', answer: 'Clear printed text in English and other languages that use the Latin alphabet. It turns pages that are sideways or upside down.' },
-      { question: 'What does it not read?', answer: 'Handwriting, maths, and scripts such as Chinese, Arabic or Cyrillic. Photos taken at a steep angle also give poor results.' },
+      { question: 'What does it read well?', answer: 'Printed text and neat handwriting in English, Chinese, Japanese and about 50 languages in all. It turns pages that are sideways and straightens tilted photos.' },
+      { question: 'What does it not read?', answer: 'Maths, messy handwriting, and scripts such as Arabic or Cyrillic. Text on curved or folded paper also gives poor results.' },
     ],
   },
   {
@@ -40,37 +37,34 @@ export const TOOLS: readonly Tool[] = [
     title: 'Speech to text: transcribe audio in your browser',
     description: 'Transcribe audio and video files or record your voice, then copy the text or save SRT subtitles. The recording stays on your device.',
     keywords: 'transcribe, transcription, voice, dictation, audio to text, mp3 to text, video to text, whisper, subtitles, srt, captions, record, meeting notes',
-    download: '55 MB',
     help: [
-      { question: 'Fast or accurate?', answer: 'Fast is a 55 MB download and suits short, clear speech. Accurate is 91 MB, slower, and better with accents, noise and languages other than English.' },
+      { question: 'Best or small?', answer: 'In our test the best model got 4 words in 100 wrong and the small one 11. The best model is a larger download and needs a graphics chip your browser can use. The small one knows more languages.' },
       { question: 'How long does it take?', answer: 'It depends on your device. Try a short clip first. Long recordings can take many minutes on a phone, and the page has to stay open.' },
       { question: 'Can I trust the text?', answer: 'Check names, numbers and quotes. Speech models sometimes write words that were not said, most often during silence or music.' },
     ],
   },
   {
     slug: 'remove-background', group: 'AI', icon: 'scissors',
-    name: 'Remove background from a portrait',
-    summary: 'Cut a person out of a photo and save a transparent PNG.',
-    title: 'Remove background from photos of people, no upload',
-    description: 'Cut people out of photos and download a transparent PNG at full size. The model runs in your browser and your photo is never uploaded.',
+    name: 'Remove the background from a photo',
+    summary: 'Cut out a person, pet or product and save a transparent PNG.',
+    title: 'Remove the background from a photo, no upload',
+    description: 'Cut out people, pets or products and download a transparent PNG at full size. The model runs in your browser and your photo is never uploaded.',
     keywords: 'cut out, cutout, transparent png, background remover, profile picture, headshot, id photo, erase, bg',
-    download: '21 MB',
     help: [
-      { question: 'Which photos work?', answer: 'Photos of people. The model was trained on portraits, so products, pets and objects usually come out badly.' },
+      { question: 'Which photos work?', answer: 'With the best model, almost any photo with a clear subject: people, pets, products, even paintings. The small model was trained on people and fails on most other things.' },
       { question: 'Is the picture made smaller?', answer: 'Only above about 16 megapixels, which is the limit in some phone browsers.' },
     ],
   },
   {
     slug: 'image-labels', group: 'AI', icon: 'tags',
-    name: 'Label an image',
-    summary: 'Get suggested tags for what a picture shows.',
-    title: 'Label an image: automatic photo tags in your browser',
-    description: 'Get suggested labels for animals, food, vehicles and everyday objects in a picture. Runs on your device with no upload.',
-    keywords: 'classify, classification, recognize, identify object, what is this, tag photos, image recognition, animal, dog breed',
-    download: '22 MB',
+    name: 'Describe an image',
+    summary: 'Get a short description, or a list of labels, for a picture.',
+    title: 'Describe an image with AI in your browser',
+    description: 'Get a written description of a picture for alt text, captions or notes, or a list of labels. Runs on your device with no upload.',
+    keywords: 'alt text, caption, label, tags, describe picture, classify, classification, recognize, identify object, what is this, tag photos, image recognition, animal, dog breed',
     help: [
-      { question: 'What can it recognise?', answer: 'About 1,000 kinds of animal, food, vehicle and everyday object. It always gives its best guesses, even for something it does not know.' },
-      { question: 'Should I rely on it?', answer: 'No. Use it for sorting pictures. Never use it to decide whether a plant, mushroom or animal is safe.' },
+      { question: 'Best or small?', answer: 'The best model writes a few sentences. The small one picks from about 1,000 labels for animals, food, vehicles and everyday objects.' },
+      { question: 'Should I rely on it?', answer: 'No. Both models sound sure even when they are wrong, most of all about names, text and artworks. Never use it to decide whether a plant, mushroom or animal is safe.' },
     ],
   },
   {
@@ -80,10 +74,9 @@ export const TOOLS: readonly Tool[] = [
     title: 'Search a text by meaning, not exact words',
     description: 'Paste a long document and ask a question in plain English. Finds the closest passages with an AI model that runs in your browser.',
     keywords: 'semantic search, find in document, find passage, ask a document, similar, embeddings, contract, notes',
-    download: '37 MB',
     help: [
       { question: 'How is this different from Ctrl+F?', answer: 'Ctrl+F needs the exact word. Here, "can I cancel" can find a paragraph about ending the agreement early.' },
-      { question: 'Does it write answers?', answer: 'No. It shows passages from your own text, so nothing is made up. It works best in English.' },
+      { question: 'Does it write answers?', answer: 'No. It shows passages from your own text, so nothing is made up. The best model also works across languages, such as an English question about a Spanish text.' },
     ],
   },
   {

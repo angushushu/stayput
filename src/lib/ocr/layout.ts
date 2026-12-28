@@ -1,5 +1,10 @@
 /** Puts recognised lines into reading order. */
-import type { Box } from './lines';
+export interface Box {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
 
 export interface TextLine extends Box {
   text: string;

@@ -1,17 +1,16 @@
 ---
+import ModelChoice from '../components/ModelChoice.astro';
 import Workbench from '../components/Workbench.astro';
 import ToolPage from '../layouts/ToolPage.astro';
 
-const languages = ['English', 'Arabic', 'Chinese', 'Dutch', 'French', 'German', 'Hindi', 'Italian', 'Japanese', 'Korean', 'Polish', 'Portuguese', 'Russian', 'Spanish', 'Turkish', 'Ukrainian', 'Vietnamese'];
+const languages = { en: 'English', ar: 'Arabic', zh: 'Chinese', nl: 'Dutch', fr: 'French', de: 'German', el: 'Greek', hi: 'Hindi', it: 'Italian', ja: 'Japanese', ko: 'Korean', pl: 'Polish', pt: 'Portuguese', ru: 'Russian', es: 'Spanish', tr: 'Turkish', uk: 'Ukrainian', vi: 'Vietnamese' };
 ---
 <ToolPage slug="speech-to-text">
   <div class="settings">
     <div class="field"><label for="language">Spoken language</label>
-      <select id="language">{languages.map((name) => <option value={name.toLowerCase()}>{name}</option>)}</select>
+      <select id="language">{Object.entries(languages).map(([code, name]) => <option value={code}>{name}</option>)}</select>
     </div>
-    <div class="field"><label for="quality">Quality</label>
-      <select id="quality"><option value="fast">Fast (55 MB)</option><option value="accurate">Accurate (91 MB)</option></select>
-    </div>
+    <ModelChoice best="380 MB" small="84 MB" needsGpu />
     <button id="record" type="button">Record</button>
     <span id="record-status" class="check" role="status"></span>
   </div>

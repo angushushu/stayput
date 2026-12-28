@@ -19,8 +19,8 @@ const related = TOOLS.filter((other) => other.group === tool.group && other !== 
     <h1>{tool.name}</h1>
     <p class="lead">{tool.summary}</p>
     <div class="tool" data-tool={tool.slug}><slot /></div>
-    {tool.download && (
-      <p class="hint">The first use downloads about {tool.download}. Your browser keeps it for next time. Your files are not uploaded.</p>
+    {tool.group === 'AI' && (
+      <p class="hint">The model downloads the first time you use it, and your browser keeps it for next time. Your files are not uploaded.</p>
     )}
     <AdSlot />
     <section class="help">

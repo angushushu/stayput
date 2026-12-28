@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
 <Base title={`Open-source AI models you can try in a browser | ${SITE.name}`} description="Small open-source AI models that run on your own device, explained in plain English: who made them, what they do well, where they fail, and how they did in our tests.">
   <div class="page">
     <h1>The AI models on this site</h1>
-    <p class="lead">Each one is free, open source and small enough to run on your own device. We last tested them on {LAST_TESTED}.</p>
+    <p class="lead">Each one is free to use, has open weights and is small enough to run on your own device. We last tested them on {LAST_TESTED}.</p>
     {MODELS.map((model) => (
       <section class="model" id={model.id}>
         <h2>{model.name}</h2>

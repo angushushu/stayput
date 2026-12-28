@@ -5,6 +5,7 @@ import { beforeAll, describe, expect, test } from 'vitest';
 import vocabulary from '../../src/assets/ocr/vocab.json';
 import { grayFromRgba, resize, rotateClockwise, type Gray } from '../../src/lib/ocr/gray';
 import { layoutText, type TextLine } from '../../src/lib/ocr/layout';
+import { decodeLine, findBoxes, planesFromRgba, readPage as readWithPaddle } from '../../src/lib/ocr/paddle';
 import { createOcrModels } from '../../src/lib/ocr/models';
 import { readPage, type OcrModels } from '../../src/lib/ocr/read-page';
 
@@ -62,4 +63,61 @@ describe('readPage with the real models', () => {
   test('finds nothing on a blank page', async () => {
     expect(await readPage({ data: new Uint8Array(40_000).fill(255), width: 200, height: 200 }, models)).toBe('');
   }, 30_000);
+});
+
+describe('PP-OCR steps', () => {
+  /** A 200 by 100 map with one bar of text, 80 pixels long and 4 thick. */
+  const bar = (tilt: number): Float32Array => Float32Array.from({ length: 200 * 100 }, (_, i) => {
+    const [x, y] = [(i % 200) - 100, Math.floor(i / 200) - 50];
+    const [along, across] = [x * Math.cos(tilt) + y * Math.sin(tilt), y * Math.cos(tilt) - x * Math.sin(tilt)];
+    return Math.abs(along) < 40 && Math.abs(across) < 2 ? 0.9 : 0;
+  });
+
+  test('finds a line, grows its box and measures its tilt', () => {
+    const [box, ...others] = findBoxes(bar(0), 200, 100);
+    expect(others).toEqual([]);
+    expect(box!.x0).toBeLessThan(60);
+    expect(box!.y1 - box!.y0).toBeGreaterThan(4);
+    expect(box!.tilt).toBeCloseTo(0, 2);
+    expect(findBoxes(bar(0.2), 200, 100)[0]!.tilt).toBeCloseTo(0.2, 1);
+  });
+
+  test('ignores faint marks and specks', () => {
+    expect(findBoxes(bar(0).map((value) => value / 3), 200, 100)).toEqual([]);
+    expect(findBoxes(Float32Array.of(0.9, 0, 0, 0), 2, 2)).toEqual([]);
+  });
+
+  test('drops repeats and blanks, and reads the last class as a space', () => {
+    const steps = [1, 1, 0, 1, 3, 2]; // Classes: blank, a, b, space.
+    const chances = Float32Array.from(steps.flatMap((best) => [0, 1, 2, 3].map((k) => (k === best ? 0.9 : 0.03))));
+    const { text, confidence } = decodeLine(chances, ['a', 'b']);
+    expect(text).toBe('aa b');
+    expect(confidence).toBeCloseTo(0.9, 5);
+    expect(decodeLine(new Float32Array(4).fill(0), ['a', 'b'])).toEqual({ text: '', confidence: 0 });
+  });
+
+  test('turns a sideways page, straightens a tilted one and reads each line', async () => {
+    const shapes: number[][] = [];
+    const run = async (turns: number, tilt: number): Promise<string> => readWithPaddle(
+      planesFromRgba(new Uint8ClampedArray(960 * 640 * 4).fill(200), 960, 640), {
+        characters: ['h', 'i'],
+        orient: async () => Float32Array.from([0, 1, 2, 3], (k) => (k === turns ? 1 : 0)),
+        detect: async (_, width, height) => {
+          shapes.push([width, height]);
+          const map = new Float32Array(width * height);
+          for (let i = 0; i < map.length; i += 1) {
+            const [x, y] = [(i % width) - width / 2, Math.floor(i / width) - height / 2];
+            const angle = shapes.length === 1 ? tilt : 0;
+            if (Math.abs(x) < 200 && Math.abs(y - x * angle) < 6) map[i] = 0.9;
+          }
+          return map;
+        },
+        recognize: async () => Float32Array.of(0, 1, 0, 0, 0, 0, 1, 0),
+      });
+    expect(await run(1, 0)).toBe('hi');
+    expect(shapes).toEqual([[640, 960]]);
+    shapes.length = 0;
+    expect(await run(0, 0.1)).toBe('hi');
+    expect(shapes).toHaveLength(2);
+  });
 });

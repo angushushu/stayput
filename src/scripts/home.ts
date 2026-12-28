@@ -31,7 +31,7 @@ async function searchByMeaning(): Promise<void> {
   try {
     const { embed } = await import('./ai-client');
     const texts = TOOLS.map((tool) => `${tool.name}. ${tool.summary} ${tool.keywords}`);
-    const [first, ...vectors] = await embed([query, ...texts], (message) => { smart.textContent = message; });
+    const [first, ...vectors] = await embed([query, ...texts], 'passage', 'small', (message) => { smart.textContent = message; });
     if (input.value !== query) return;
     show(rankByMeaning(first!, vectors).slice(0, MEANING_RESULTS).map(({ index }) => TOOLS[index]!.slug));
     empty.hidden = true;
