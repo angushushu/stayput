@@ -1,3 +1,4 @@
+import type { ChatMessage } from '../lib/lighthouse';
 import type { Cue } from '../lib/subtitles';
 import type { Report } from '../workers/protocol';
 import type { Quality } from './model-choice';
@@ -18,5 +19,8 @@ export const removeBackground = (image: ImageData, quality: Quality, report: Rep
 export const label = (image: ImageData, report: Report): Promise<{ label: string; score: number }[]> => call('label', toPayload(image), report);
 
 export const describe = (image: ImageData, report: Report): Promise<string> => call('describe', toPayload(image), report);
+
+/** With no messages, it only loads the model. */
+export const speak = (messages: readonly ChatMessage[], report: Report): Promise<string> => call('speak', messages, report);
 
 const toPayload = ({ data, width, height }: ImageData) => ({ data, width, height });

@@ -3,7 +3,7 @@ import { find } from './dom';
 export type Quality = 'best' | 'small';
 
 /** The large models use half-precision numbers, which not every graphics chip supports. */
-async function hasFastGraphics(): Promise<boolean> {
+export async function hasFastGraphics(): Promise<boolean> {
   try {
     const adapter = await navigator.gpu?.requestAdapter();
     return adapter?.features.has('shader-f16') ?? false;

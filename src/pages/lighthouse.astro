@@ -1,0 +1,16 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="lighthouse">
+  <div class="story" role="log" aria-label="Story" tabindex="0"></div>
+  <p class="game-bar"><span id="clock"></span><span id="bag"></span></p>
+  <div id="actions" class="row"></div>
+  <div id="conversation" hidden>
+    <form class="talk"><input id="say" type="text" maxlength="200" autocomplete="off" aria-label="Say something to the keeper" placeholder="Say something to the keeper" /><button class="primary" type="submit">Say</button></form>
+    <div id="chips" class="row"></div>
+  </div>
+  <br />
+  <div class="row"><button id="wake" type="button" hidden>Let AI answer for the keeper (760 MB download)</button><button id="restart" type="button">Start again</button></div>
+  <p class="status" role="status"></p>
+</ToolPage>
+<script>import '../scripts/lighthouse';</script>

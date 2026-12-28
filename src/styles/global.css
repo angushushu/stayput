@@ -149,6 +149,15 @@ video { width: 100%; max-height: 420px; border-radius: 10px; background: #000; }
 .keys button { padding: 0; min-height: 42px; }
 .keys .done:not([aria-pressed='true']) { background: light-dark(#e7f6ec, #1c3325); }
 .sample { font: 34px/1.3 handwriting-preview, system-ui, sans-serif; }
+.story { max-height: 460px; overflow-y: auto; padding: 4px 20px; background: #14181f; color: #e8e4d8; border-radius: 10px; font: 18px/1.6 Georgia, 'Times New Roman', serif; }
+.story p { white-space: pre-line; margin: 14px 0; }
+.story p.you { margin-bottom: -8px; }
+.story .you { color: #e9b872; }
+.story .end { border-top: 1px solid #4a5260; padding-top: 16px; }
+.story:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.game-bar { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 16px; color: var(--muted); }
+.talk { display: flex; gap: 8px; margin: 16px 0 10px; }
+.talk input { flex: 1; }
 .toolbar { position: sticky; top: 0; z-index: 3; padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
 .toolbar .row { flex-wrap: nowrap; overflow-x: auto; }
 .toolbar button { flex: none; padding: 6px 12px; min-height: 38px; }

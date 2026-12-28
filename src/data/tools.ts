@@ -84,6 +84,19 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
+    slug: 'lighthouse', group: 'AI', tags: ['AI', 'Fun'], icon: 'lighthouse',
+    name: 'The Lighthouse: a ghost story game',
+    summary: 'Light the lamp before midnight. Talk to the keeper who died there.',
+    title: 'The Lighthouse: a free text adventure with an AI ghost',
+    description: 'A ten-minute ghost story you play in your browser. Search the island, talk to a dead lighthouse keeper and light the lamp before midnight.',
+    keywords: 'game, text adventure, interactive fiction, story, ghost, horror, haunted, role play, ai chat, npc, puzzle, play, fun',
+    help: [
+      { question: 'Do I need the AI?', answer: 'No. The whole story works without it. With the AI, the keeper also answers things the story did not plan for. It needs a computer with a recent graphics chip.' },
+      { question: 'Can the AI change the story?', answer: 'No. The clues, the puzzles and the endings are written by hand. The AI only makes small talk, and it can say strange things.' },
+      { question: 'I am stuck. What now?', answer: 'Talk to the keeper more than once, and ask about him before you ask for anything. Then look again at the things in his cottage.' },
+    ],
+  },
+  {
     slug: 'compress-image', group: 'Images', tags: ['Images'], icon: 'image-down',
     name: 'Compress an image',
     summary: 'Get a photo under 100 KB, 200 KB or any size limit.',

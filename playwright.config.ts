@@ -10,7 +10,7 @@ export default defineConfig({
   // Uses the installed Chrome, so there is no browser download.
   use: { channel: 'chrome', baseURL: `http://localhost:${PORT}` },
   projects: [
-    { name: 'tools', testMatch: ['tools.spec.ts', 'everyday.spec.ts', 'pdf-sign.spec.ts', 'video.spec.ts', 'handwriting.spec.ts'] },
+    { name: 'tools', testMatch: ['tools.spec.ts', 'everyday.spec.ts', 'pdf-sign.spec.ts', 'video.spec.ts', 'handwriting.spec.ts', 'lighthouse.spec.ts'] },
     // Downloads about 200 MB of models from Hugging Face, so it is run by hand.
     { name: 'ai', testMatch: 'ai.spec.ts', timeout: 180_000,
       // A pretend microphone that plays the test recording.

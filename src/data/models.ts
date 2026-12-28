@@ -77,6 +77,14 @@ export const MODELS: readonly Model[] = [
     tested: 'It described a cat and a coffee cup well, down to the spoon on the saucer. It also called a Van Gogh self-portrait The Starry Night.',
   },
   {
+    id: 'lfm2-5-1-2b', name: 'LFM2.5 1.2B Instruct', maker: 'Liquid AI', released: 'January 2026', size: '760 MB', license: 'LFM Open License',
+    source: 'https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct', choice: 'Best', tool: 'lighthouse',
+    explanation: 'A language model that writes one word at a time, like the ones behind chatbots, but small enough for a browser.',
+    goodAt: 'Short, lively answers in character.',
+    weakAt: 'Keeping facts straight. In our game the plot is fixed, and the model only makes small talk.',
+    tested: 'It stayed in character in 11 of 12 odd questions. The smaller 350M version wrote computer code and praised pizza when asked, and changed the story, so we did not use it.',
+  },
+  {
     id: 'mobilenetv4-small', name: 'MobileNetV4 Small', maker: 'Google (design), Ross Wightman (training)', released: 'June 2024', size: '8 MB', license: 'Apache 2.0',
     source: 'https://huggingface.co/timm/mobilenetv4_conv_small.e2400_r224_in1k', choice: 'Small', tool: 'image-labels',
     explanation: 'It compares a picture with the 1,000 categories it was trained on and gives each one a score. It was designed to be fast on phones.',

@@ -2,8 +2,9 @@ import wasmUrl from 'onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url';
 import {
   AutoModel, AutoModelForImageTextToText, AutoProcessor, env, pipeline, RawImage,
   type AutomaticSpeechRecognitionPipeline, type BackgroundRemovalPipeline, type FeatureExtractionPipeline,
-  type ImageClassificationPipeline, type PreTrainedModel, type Processor, type Tensor,
+  type ImageClassificationPipeline, type PreTrainedModel, type Processor, type Tensor, type TextGenerationPipeline,
 } from '@huggingface/transformers';
+import type { ChatMessage } from '../lib/lighthouse';
 import { wordsToCues, type Cue } from '../lib/subtitles';
 import { DownloadError, serve, type Report } from './protocol';
 
@@ -24,6 +25,7 @@ const PIPELINES = {
   bestMeaning: ['feature-extraction', 'onnx-community/embeddinggemma-2-ONNX', 'daa72c51243991dfcaf9f9137d2c573d8f7790c0', 'q4', 'webgpu'],
   smallMeaning: ['feature-extraction', 'Xenova/all-MiniLM-L6-v2', '751bff37182d3f1213fa05d7196b954e230abad9', 'q8', 'wasm'],
   smallCutout: ['background-removal', 'Xenova/modnet', 'fa2fa546052fba4c08921230a26cc69a333fca12', 'q8', 'wasm'],
+  keeper: ['text-generation', 'LiquidAI/LFM2.5-1.2B-Instruct-ONNX', '10f72e70abf67ac0fd7ebf15bc5854726891d864', 'q4f16', 'webgpu'],
   smallLabels: ['image-classification', 'onnx-community/mobilenetv4_conv_small.e2400_r224_in1k', '3ba07f12712fa58fd6b3d661f9909c9e332c5005', 'fp16', 'wasm'],
 } as const;
 const CUTOUT = { model: 'ZhengPeng7/BiRefNet-V2_lite-DIS5K', revision: 'd7cd1a5619e74af544957590039dcc3268f68eab' };
@@ -177,4 +179,15 @@ async function describe(image: ImageRequest, report: Report): Promise<string> {
   return text.replace(/(?<=[.!?])[^.!?]*$/, ''); // Drops a last sentence that was cut short.
 }
 
-serve({ embed, transcribe, removeBackground, label, describe });
+const REPLY_TOKENS = 70;
+
+/** With no messages, it only loads the model. */
+async function speak(messages: ChatMessage[], report: Report): Promise<string> {
+  const generate = await loadPipeline<TextGenerationPipeline>('keeper', report);
+  if (messages.length === 0) return '';
+  const output = await generate(messages as never, { max_new_tokens: REPLY_TOKENS, do_sample: true, temperature: 0.6, top_p: 0.9, repetition_penalty: 1.05, return_full_text: false } as never);
+  const [{ generated_text: answer }] = output as unknown as [{ generated_text: string | ChatMessage[] }];
+  return typeof answer === 'string' ? answer : answer.at(-1)!.content;
+}
+
+serve({ embed, transcribe, removeBackground, label, describe, speak });
