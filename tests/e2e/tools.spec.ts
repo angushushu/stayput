@@ -223,6 +223,8 @@ test('every page fits a phone, has its own title, and links correctly', async ({
     await page.goto(path);
     titles.add(await page.title());
     await expect(page.locator('h1')).toHaveCount(1);
+    const ids = await page.locator('[id]').evaluateAll((nodes) => nodes.map((node) => node.id));
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i), `${path} has repeated ids`).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(360);
     for (const link of await page.locator('a[href^="/"]').evaluateAll((all) => all.map((a) => a.getAttribute('href')!))) links.add(link);
   }

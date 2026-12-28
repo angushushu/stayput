@@ -1,0 +1,12 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="color-palette">
+  <label class="drop" for="files"><strong>Choose an image</strong><span>or drop it here</span><input id="files" type="file" accept="image/*" /></label>
+  <div class="settings"><div class="field"><label for="count">Colors</label><select id="count">{[3, 5, 6, 8, 10, 12].map((n) => <option selected={n === 6}>{n}</option>)}</select></div></div>
+  <p class="status" role="status"></p>
+  <img class="picture" alt="" hidden />
+  <ul class="swatches"></ul>
+  <div class="row" id="exports" hidden><button id="css" class="primary" type="button">Copy CSS</button><button id="json" type="button">Copy JSON</button></div>
+</ToolPage>
+<script>import '../scripts/color-palette';</script>

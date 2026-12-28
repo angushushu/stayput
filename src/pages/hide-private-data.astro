@@ -1,0 +1,28 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="hide-private-data">
+  <div class="settings">
+    <label class="check"><input type="checkbox" data-kind="KEY" checked /> Keys and passwords</label>
+    <label class="check"><input type="checkbox" data-kind="EMAIL" checked /> Emails</label>
+    <label class="check"><input type="checkbox" data-kind="PHONE" checked /> Phone numbers</label>
+    <label class="check"><input type="checkbox" data-kind="CARD" checked /> Card numbers</label>
+    <label class="check"><input type="checkbox" data-kind="IP" checked /> IP addresses</label>
+  </div>
+  <div class="field"><label for="words">Names and other words to hide</label><input id="words" class="wide" type="text" autocomplete="off" placeholder="Dana Lee, Acme Ltd" /></div>
+  <br />
+  <div class="panes">
+    <div class="field"><label for="input">1. Your text</label><textarea id="input" rows="10" spellcheck="false"></textarea></div>
+    <div class="field"><label for="hidden">2. Safe to paste into an AI chat</label><textarea id="hidden" rows="10" spellcheck="false" readonly></textarea></div>
+  </div>
+  <p class="status" role="status"></p>
+  <button id="copy-hidden" class="primary" type="button">Copy safe text</button>
+  <br /><br />
+  <div class="panes">
+    <div class="field"><label for="answer">3. The answer you got</label><textarea id="answer" rows="8" spellcheck="false"></textarea></div>
+    <div class="field"><label for="restored">4. The answer with your details back in</label><textarea id="restored" rows="8" spellcheck="false" readonly></textarea></div>
+  </div>
+  <br />
+  <button id="copy-restored" type="button">Copy restored answer</button>
+</ToolPage>
+<script>import '../scripts/hide-private-data';</script>

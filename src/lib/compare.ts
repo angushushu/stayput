@@ -1,4 +1,4 @@
-import { diffLines, diffWordsWithSpace } from 'diff';
+import { diffLines, diffWordsWithSpace, type Change } from 'diff';
 
 export interface Part {
   text: string;
@@ -24,7 +24,8 @@ function pairLines(before: string, after: string): Row {
 
 export function compareTexts(before: string, after: string, { ignoreCase = false, ignoreSpaces = false } = {}): Row[] {
   const [a, b] = [before, after].map((text) => `${text.replace(/\r\n?/g, '\n')}\n`) as [string, string];
-  const changes = diffLines(a, b, { ignoreCase, ignoreWhitespace: ignoreSpaces, timeout: TIME_LIMIT_MS });
+  const options = { ignoreCase, ignoreWhitespace: ignoreSpaces, timeout: TIME_LIMIT_MS }; // The types leave out ignoreCase, but it works.
+  const changes: Change[] | undefined = diffLines(a, b, options);
   if (!changes) throw new RangeError('These texts are too different and too long to compare. Try smaller parts.');
   const rows: Row[] = [];
   for (let i = 0; i < changes.length; i += 1) {

@@ -1,0 +1,17 @@
+---
+import Workbench from '../components/Workbench.astro';
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="edit-subtitles">
+  <div class="settings">
+    <div class="field"><label for="shift">Move by seconds (minus is earlier)</label><input id="shift" type="number" step="0.1" value="0" /></div>
+    <div class="field"><label for="speed">Speed</label>
+      <select id="speed"><option value="1">Keep</option><option value="1.0427083">25 to 23.976 frames</option><option value="0.9590409">23.976 to 25 frames</option><option value="1.001">24 to 23.976 frames</option><option value="0.999">23.976 to 24 frames</option></select>
+    </div>
+    <div class="field"><label for="split">Split longer than (letters)</label><input id="split" type="number" min="10" step="1" placeholder="Off" /></div>
+    <div class="field"><label for="merge">Join shorter than (seconds)</label><input id="merge" type="number" min="0" step="0.1" placeholder="Off" /></div>
+    <div class="field"><label for="format">Save as</label><select id="format"><option value="srt">SRT</option><option value="vtt">VTT</option></select></div>
+  </div>
+  <Workbench accept=".srt,.vtt,text/vtt,application/x-subrip" label="Choose subtitle files" />
+</ToolPage>
+<script>import '../scripts/edit-subtitles';</script>

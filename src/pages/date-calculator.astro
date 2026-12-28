@@ -1,0 +1,20 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="date-calculator">
+  <h2>Days between two dates</h2>
+  <div class="settings" id="between">
+    <div class="field"><label for="from">From</label><input id="from" type="date" /></div>
+    <div class="field"><label for="to">To</label><input id="to" type="date" /></div>
+  </div>
+  <output id="gap"></output>
+  <br />
+  <h2>Date from a number of days</h2>
+  <div class="settings" id="shift">
+    <div class="field"><label for="start">Start</label><input id="start" type="date" /></div>
+    <div class="field"><label for="amount">Add (use a minus to go back)</label><input id="amount" type="number" step="1" min="-100000" max="100000" value="100" /></div>
+    <div class="field"><label for="unit">Unit</label><select id="unit"><option value="days">Days</option><option value="workdays">Workdays</option><option value="weeks">Weeks</option><option value="months">Months</option><option value="years">Years</option></select></div>
+  </div>
+  <output id="result"></output>
+</ToolPage>
+<script>import '../scripts/date-calculator';</script>

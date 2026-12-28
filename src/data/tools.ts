@@ -1,8 +1,12 @@
-export const GROUPS = ['AI', 'Images', 'PDF', 'Text and data', 'Everyday'] as const;
+export const GROUPS = ['AI', 'Images', 'PDF', 'Video and sound', 'Text and data', 'Everyday'] as const;
+/** Filters on the home page. A tool can have several, so this cuts across the groups. */
+export const TAGS = ['AI', 'Images', 'PDF', 'Video', 'Text', 'Privacy', 'Signing', 'Everyday', 'Fun'] as const;
+export type Tag = (typeof TAGS)[number];
 
 export interface Tool {
   slug: string;
   group: (typeof GROUPS)[number];
+  tags: readonly Tag[];
   /** Heading of the tool page and name on the panel. */
   name: string;
   /** One line on the panel and under the heading. */
@@ -19,7 +23,7 @@ export interface Tool {
 
 export const TOOLS: readonly Tool[] = [
   {
-    slug: 'image-to-text', group: 'AI', icon: 'scan-text',
+    slug: 'image-to-text', group: 'AI', tags: ['AI', 'Images', 'Text'], icon: 'scan-text',
     name: 'Image to text',
     summary: 'Copy the words out of a screenshot, scan or photo.',
     title: 'Image to text: free private OCR in your browser',
@@ -31,7 +35,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'speech-to-text', group: 'AI', icon: 'mic',
+    slug: 'speech-to-text', group: 'AI', tags: ['AI', 'Video', 'Text'], icon: 'mic',
     name: 'Speech to text',
     summary: 'Turn a recording, or your voice, into text or subtitles.',
     title: 'Speech to text: transcribe audio in your browser',
@@ -44,7 +48,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'remove-background', group: 'AI', icon: 'scissors',
+    slug: 'remove-background', group: 'AI', tags: ['AI', 'Images'], icon: 'scissors',
     name: 'Remove the background from a photo',
     summary: 'Cut out a person, pet or product and save a transparent PNG.',
     title: 'Remove the background from a photo, no upload',
@@ -56,7 +60,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'image-labels', group: 'AI', icon: 'tags',
+    slug: 'image-labels', group: 'AI', tags: ['AI', 'Images'], icon: 'tags',
     name: 'Describe an image',
     summary: 'Get a short description, or a list of labels, for a picture.',
     title: 'Describe an image with AI in your browser',
@@ -68,7 +72,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'search-by-meaning', group: 'AI', icon: 'text-search',
+    slug: 'search-by-meaning', group: 'AI', tags: ['AI', 'Text'], icon: 'text-search',
     name: 'Search a text by meaning',
     summary: 'Find the right passage even if it uses different words.',
     title: 'Search a text by meaning, not exact words',
@@ -80,7 +84,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'compress-image', group: 'Images', icon: 'image-down',
+    slug: 'compress-image', group: 'Images', tags: ['Images'], icon: 'image-down',
     name: 'Compress an image',
     summary: 'Get a photo under 100 KB, 200 KB or any size limit.',
     title: 'Compress an image to 100 KB, 200 KB or any size',
@@ -92,7 +96,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'convert-image', group: 'Images', icon: 'images',
+    slug: 'convert-image', group: 'Images', tags: ['Images'], icon: 'images',
     name: 'Convert or resize an image',
     summary: 'Change between JPG, PNG and WebP, and set a new width.',
     title: 'Convert images: PNG to JPG, WebP to PNG and more',
@@ -105,7 +109,19 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'remove-exif', group: 'Images', icon: 'map-pin-off',
+    slug: 'color-palette', group: 'Images', tags: ['Images'], icon: 'palette',
+    name: 'Get colors from an image',
+    summary: 'Pull a color palette out of any picture.',
+    title: 'Color palette from an image: HEX, RGB and CSS',
+    description: 'Find the main colors in a photo or design and copy them as HEX, RGB, CSS variables or JSON. Runs in your browser, no upload.',
+    keywords: 'colour, color picker, palette, hex, rgb, dominant colors, scheme, css variables, extract colors, theme',
+    help: [
+      { question: 'How are the colors chosen?', answer: 'Similar pixels are grouped together, and each color is the average of one group. The percentages show how much of the picture each group covers.' },
+      { question: 'Why is a small bright detail missing?', answer: 'Ask for more colors. Small areas only get their own color when there is room for them.' },
+    ],
+  },
+  {
+    slug: 'remove-exif', group: 'Images', tags: ['Images', 'Privacy'], icon: 'map-pin-off',
     name: 'Remove location and EXIF data',
     summary: 'See what a photo says about you, then take it out.',
     title: 'Remove EXIF and GPS location from photos',
@@ -118,7 +134,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'merge-pdf', group: 'PDF', icon: 'combine',
+    slug: 'merge-pdf', group: 'PDF', tags: ['PDF'], icon: 'combine',
     name: 'Merge PDF files',
     summary: 'Join several PDFs into one, in the order you choose.',
     title: 'Merge PDF files without uploading them',
@@ -130,7 +146,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'split-pdf', group: 'PDF', icon: 'split',
+    slug: 'split-pdf', group: 'PDF', tags: ['PDF'], icon: 'split',
     name: 'Split a PDF',
     summary: 'Pull out the pages you need, in any order.',
     title: 'Split a PDF or extract pages, no upload',
@@ -142,7 +158,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'images-to-pdf', group: 'PDF', icon: 'file-image',
+    slug: 'images-to-pdf', group: 'PDF', tags: ['PDF', 'Images'], icon: 'file-image',
     name: 'Images to PDF',
     summary: 'Put photos or scans into one PDF, one per page.',
     title: 'Images to PDF: turn JPG and PNG into one file',
@@ -154,7 +170,31 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'sort-lines', group: 'Text and data', icon: 'arrow-down-a-z',
+    slug: 'make-stamp', group: 'PDF', tags: ['Signing', 'Images', 'Fun'], icon: 'stamp',
+    name: 'Make a stamp',
+    summary: 'Design a round, square or oblong stamp with a clear background.',
+    title: 'Stamp maker: transparent PNG stamps and seals',
+    description: 'Design a round, square or rectangular stamp with your own text and save it as a transparent PNG to place on documents.',
+    keywords: 'seal, rubber stamp, signature stamp, logo, approved, paid, transparent png, company stamp, chop, name seal',
+    help: [
+      { question: 'How do I put it on a PDF?', answer: 'Save the PNG, then add it as a picture to your PDF or document.' },
+      { question: 'Is a stamp legally valid?', answer: 'That depends on your country and the document. Only make stamps for yourself or an organization you act for. Copying an official or government seal is a crime in many places.' },
+    ],
+  },
+  {
+    slug: 'edit-subtitles', group: 'Video and sound', tags: ['Video', 'Text'], icon: 'captions',
+    name: 'Fix subtitle timing',
+    summary: 'Shift, stretch, split or join SRT and VTT subtitles.',
+    title: 'Fix subtitle timing: shift, sync and convert SRT and VTT',
+    description: 'Move subtitles earlier or later, fix drift, split long lines, join short ones and convert between SRT and VTT in your browser.',
+    keywords: 'srt, vtt, sync subtitles, delay, shift, subtitle editor, captions, convert srt to vtt, resync, frame rate',
+    help: [
+      { question: 'The subtitles start in sync but drift later. What helps?', answer: 'Use Speed. Drift usually means the subtitles were made for a different frame rate, such as 25 instead of 23.976.' },
+      { question: 'I have no subtitles yet.', answer: 'Use Speech to text to make them from your recording, then fix the timing here.' },
+    ],
+  },
+  {
+    slug: 'sort-lines', group: 'Text and data', tags: ['Text'], icon: 'arrow-down-a-z',
     name: 'Sort lines of text',
     summary: 'Alphabetise a list and remove duplicates.',
     title: 'Sort lines alphabetically and remove duplicates',
@@ -166,7 +206,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'word-counter', group: 'Text and data', icon: 'letter-text',
+    slug: 'word-counter', group: 'Text and data', tags: ['Text'], icon: 'letter-text',
     name: 'Word counter',
     summary: 'Count words, characters, sentences and reading time.',
     title: 'Word counter: words, characters and reading time',
@@ -178,7 +218,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'change-case', group: 'Text and data', icon: 'case-sensitive',
+    slug: 'change-case', group: 'Text and data', tags: ['Text'], icon: 'case-sensitive',
     name: 'Change text case',
     summary: 'Switch to UPPER, lower, Title, camelCase and more.',
     title: 'Change text case: upper, lower, title and camelCase',
@@ -190,7 +230,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'json-formatter', group: 'Text and data', icon: 'braces',
+    slug: 'json-formatter', group: 'Text and data', tags: ['Text'], icon: 'braces',
     name: 'JSON formatter',
     summary: 'Tidy, check or minify JSON.',
     title: 'JSON formatter and validator that keeps data private',
@@ -202,7 +242,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'csv-to-json', group: 'Text and data', icon: 'table',
+    slug: 'csv-to-json', group: 'Text and data', tags: ['Text'], icon: 'table',
     name: 'CSV to JSON',
     summary: 'Convert a table to JSON, or JSON back to CSV.',
     title: 'CSV to JSON and JSON to CSV converter',
@@ -214,7 +254,31 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'qr-code', group: 'Everyday', icon: 'qr-code',
+    slug: 'compare-text', group: 'Text and data', tags: ['Text'], icon: 'git-compare',
+    name: 'Compare two texts',
+    summary: 'See what changed between two versions, side by side.',
+    title: 'Compare two texts and see the differences',
+    description: 'Paste two versions of a contract, essay, list or code and see every added, removed and changed word side by side. No upload.',
+    keywords: 'diff, difference, text compare, code diff, changes, versions, contract, side by side, check changes, redline',
+    help: [
+      { question: 'Can I compare Word or PDF files?', answer: 'Copy the text out of both files and paste it here. Layout and pictures are not compared.' },
+      { question: 'Why is a moved paragraph shown twice?', answer: 'A move counts as taking the paragraph out in one place and adding it in another.' },
+    ],
+  },
+  {
+    slug: 'hide-private-data', group: 'Text and data', tags: ['Text', 'Privacy', 'AI'], icon: 'shield-check',
+    name: 'Hide private data before using AI',
+    summary: 'Swap keys, emails and names for labels, then swap them back.',
+    title: 'Hide private data before you paste it into ChatGPT',
+    description: 'Replace API keys, emails, phone numbers and names with labels before you paste text into an AI chat, then restore them in the answer.',
+    keywords: 'redact, anonymize, mask, api key, secrets, pii, chatgpt, claude, privacy, remove personal information, sanitize logs, restore',
+    help: [
+      { question: 'How do I get the real values back?', answer: 'Keep this page open and paste the AI answer into the second box. The labels turn back into the originals. Closing the page forgets them.' },
+      { question: 'Does it find everything?', answer: 'No. It looks for common patterns, so names, addresses and unusual keys can slip through. Add your own words to the list and read the result before you share it.' },
+    ],
+  },
+  {
+    slug: 'qr-code', group: 'Everyday', tags: ['Everyday'], icon: 'qr-code',
     name: 'QR code generator',
     summary: 'Make a QR code for a link, text or Wi-Fi.',
     title: 'QR code generator: free, no sign-up, never expires',
@@ -226,7 +290,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'equation-solver', group: 'Everyday', icon: 'square-function',
+    slug: 'equation-solver', group: 'Everyday', tags: ['Everyday'], icon: 'square-function',
     name: 'Equation solver',
     summary: 'Solve equations such as x² − 5x + 6 = 0.',
     title: 'Equation solver: linear, quadratic and higher',
@@ -239,7 +303,7 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'unit-converter', group: 'Everyday', icon: 'ruler',
+    slug: 'unit-converter', group: 'Everyday', tags: ['Everyday'], icon: 'ruler',
     name: 'Unit converter',
     summary: 'Convert length, weight, temperature, volume and more.',
     title: 'Unit converter: length, weight, temperature, volume',
@@ -251,7 +315,32 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
-    slug: 'password-generator', group: 'Everyday', icon: 'key-round',
+    slug: 'date-calculator', group: 'Everyday', tags: ['Everyday'], icon: 'calendar-days',
+    name: 'Date calculator',
+    summary: 'Count days or workdays, or find a date from today.',
+    title: 'Date calculator: days between dates and workdays',
+    description: 'Count the days, weeks and workdays between two dates, or find the date 100 days, 6 months or 10 workdays from any day.',
+    keywords: 'days between, days from today, business days, working days, deadline, countdown, age, add days, 100 days from now, weeks',
+    help: [
+      { question: 'Is the first day counted?', answer: 'No. From Monday to Tuesday is one day. Add one if both days should count.' },
+      { question: 'Are public holidays left out?', answer: 'No. Workdays are Monday to Friday. Take away the holidays in your country yourself.' },
+    ],
+  },
+  {
+    slug: 'send-to-phone', group: 'Everyday', tags: ['Everyday', 'Privacy'], icon: 'smartphone',
+    name: 'Send text to your phone',
+    summary: 'Move text between a computer and a phone with a QR code.',
+    title: 'Send text from computer to phone with a QR code',
+    description: 'Type or paste text, scan the code with your phone, and copy it there. No app, no account, and the text never goes through a server.',
+    keywords: 'qr, transfer, clipboard, copy to phone, share between devices, pc to phone, phone to pc, airdrop, pair',
+    help: [
+      { question: 'How do I send from phone to computer?', answer: 'Open this page on the phone and type the text. On the computer, open this page, choose Scan with camera and hold the phone up to it.' },
+      { question: 'Is it private?', answer: 'The text is inside the code itself, after the # in a link, a part that browsers do not send to the site. Anyone who can see the code can read it.' },
+      { question: 'Can it send files?', answer: 'No. A code holds about 1,200 letters. That is enough for links, addresses and notes.' },
+    ],
+  },
+  {
+    slug: 'password-generator', group: 'Everyday', tags: ['Everyday', 'Privacy'], icon: 'key-round',
     name: 'Password generator',
     summary: 'Make a strong random password.',
     title: 'Password generator: strong, random, made locally',

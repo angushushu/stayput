@@ -1,0 +1,18 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="send-to-phone">
+  <div id="received" hidden>
+    <div class="field"><label for="incoming">Text you received</label><textarea id="incoming" rows="6" readonly></textarea></div>
+    <br />
+    <button id="copy" class="primary" type="button">Copy text</button>
+    <br /><br />
+  </div>
+  <div class="field"><label for="input">Text to send</label><textarea id="input" rows="5" placeholder="A link, an address, a Wi-Fi password"></textarea></div>
+  <p class="status" role="status"></p>
+  <img id="code" class="qr" alt="QR code with your text" hidden />
+  <br />
+  <button id="scan" type="button">Scan with camera</button>
+  <video id="camera" playsinline muted hidden></video>
+</ToolPage>
+<script>import '../scripts/send-to-phone';</script>

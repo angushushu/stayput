@@ -2,7 +2,7 @@
 import Icon from '../components/Icon.astro';
 import ToolLink from '../components/ToolLink.astro';
 import { SITE } from '../data/site';
-import { GROUPS, TOOLS } from '../data/tools';
+import { GROUPS, TAGS, TOOLS } from '../data/tools';
 import Base from '../layouts/Base.astro';
 ---
 <Base title={`${SITE.name}: ${SITE.title}`} description={SITE.description}>
@@ -13,6 +13,10 @@ import Base from '../layouts/Base.astro';
       <Icon name="search" />
       <input id="search" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off" />
     </form>
+    <div id="tags" class="tags" role="group" aria-label="Filter tools">
+      <button type="button" data-tag="" aria-pressed="true">All</button>
+      {TAGS.map((tag) => <button type="button" data-tag={tag} aria-pressed="false">{tag}</button>)}
+    </div>
     <p id="search-status" class="sr-only" role="status"></p>
     <ul id="results" class="tiles"></ul>
     <div id="empty" hidden>

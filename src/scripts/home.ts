@@ -13,15 +13,36 @@ const smartLabel = smart.textContent;
 
 function show(slugs: readonly string[]): void {
   results.replaceChildren(...slugs.map((slug) => find(groups, `[data-slug="${slug}"]`).cloneNode(true)));
+  results.querySelectorAll<HTMLElement>('li').forEach((item) => { item.hidden = false; });
+}
+
+/** An empty tag shows everything. The filter also narrows a search. */
+let tag = '';
+const tagButtons = [...document.querySelectorAll<HTMLButtonElement>('#tags button')];
+
+function filterGroups(): void {
+  for (const section of groups.querySelectorAll('section')) {
+    const items = [...section.querySelectorAll<HTMLElement>('li')];
+    for (const item of items) item.hidden = tag !== '' && !item.dataset['tags']!.split(' ').includes(tag);
+    section.hidden = items.every((item) => item.hidden);
+  }
 }
 
 function update(): void {
   const isSearching = input.value.trim() !== '';
-  const found = isSearching ? searchTools(input.value, TOOLS) : [];
+  const tools = TOOLS.filter((tool) => tag === '' || (tool.tags as readonly string[]).includes(tag));
+  const found = isSearching ? searchTools(input.value, tools) : [];
   groups.hidden = isSearching;
   empty.hidden = !isSearching || found.length > 0;
   show(found.map((tool) => tool.slug));
-  status.textContent = isSearching ? `${found.length} tools found` : '';
+  status.textContent = isSearching || tag ? `${isSearching ? found.length : tools.length} tools found` : '';
+}
+
+function chooseTag(next: string): void {
+  tag = next;
+  tagButtons.forEach((button) => { button.ariaPressed = String(button.dataset['tag'] === tag); });
+  filterGroups();
+  update();
 }
 
 /** Only on request, because it downloads a model. */
@@ -46,6 +67,7 @@ async function searchByMeaning(): Promise<void> {
 }
 
 input.addEventListener('input', update);
+tagButtons.forEach((button) => button.addEventListener('click', () => chooseTag(button.dataset['tag']!)));
 smart.addEventListener('click', () => void searchByMeaning());
 find(document, '#search-form').addEventListener('submit', (event) => {
   event.preventDefault();

@@ -1,0 +1,18 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="compare-text">
+  <div class="panes">
+    <div class="field"><label for="before">Before</label><textarea id="before" rows="10" spellcheck="false" placeholder="Paste the first version"></textarea></div>
+    <div class="field"><label for="after">After</label><textarea id="after" rows="10" spellcheck="false" placeholder="Paste the second version"></textarea></div>
+  </div>
+  <div class="settings">
+    <button id="compare" class="primary" type="button">Compare</button>
+    <label class="check"><input id="case" type="checkbox" /> Ignore capitals</label>
+    <label class="check"><input id="spaces" type="checkbox" /> Ignore spaces at line ends</label>
+    <label class="check"><input id="only" type="checkbox" /> Show only changes</label>
+  </div>
+  <p class="status" role="status"></p>
+  <table class="diff" hidden><thead class="sr-only"><tr><th>Before</th><th>After</th></tr></thead><tbody></tbody></table>
+</ToolPage>
+<script>import '../scripts/compare-text';</script>

@@ -1,0 +1,18 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="make-stamp">
+  <div class="settings">
+    <div class="field"><label for="shape">Shape</label><select id="shape"><option value="round">Round</option><option value="oblong">Oblong</option><option value="square">Square name seal</option></select></div>
+    <div class="field" data-for="round oblong"><label for="top">Top text</label><input id="top" type="text" maxlength="60" value="Riverside Book Club" /></div>
+    <div class="field"><label for="middle">Main text</label><input id="middle" type="text" maxlength="24" value="APPROVED" /></div>
+    <div class="field" data-for="round oblong"><label for="bottom">Bottom text</label><input id="bottom" type="text" maxlength="60" value="Since 2019" /></div>
+    <div class="field"><label for="color">Color</label><input id="color" type="color" value="#c62828" /></div>
+    <div class="field"><label for="font">Letters</label><select id="font"><option value="sans-serif">Plain</option><option value="serif">Classic</option><option value="monospace">Typewriter</option></select></div>
+    <label class="check"><input id="worn" type="checkbox" checked /> Worn ink</label>
+  </div>
+  <canvas class="stamp" width="900" height="900" role="img" aria-label="Your stamp"></canvas>
+  <p class="status" role="status"></p>
+  <button id="save" class="primary" type="button">Save PNG</button>
+</ToolPage>
+<script>import '../scripts/make-stamp';</script>

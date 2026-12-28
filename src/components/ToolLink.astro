@@ -8,7 +8,7 @@ interface Props {
 }
 const { tool } = Astro.props;
 ---
-<li data-slug={tool.slug}>
+<li data-slug={tool.slug} data-tags={tool.tags.join(' ')}>
   <a class="tile" href={href(tool.slug)}>
     <Icon name={tool.icon} />
     <strong>{tool.name}</strong>
