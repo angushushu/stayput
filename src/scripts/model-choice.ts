@@ -22,7 +22,7 @@ export function setupModelChoice(root: HTMLElement): () => Promise<Quality> {
     const isFast = await hasFastGraphics();
     if (!isFast) {
       best.disabled = true;
-      best.textContent = 'Best (needs a newer browser or graphics chip)';
+      best.textContent = 'Best (not on this device)';
     }
     if (!isFast || matchMedia('(pointer: coarse)').matches) select.value = 'small';
   })();

@@ -83,6 +83,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 .primary:hover, .button:hover, [aria-pressed='true']:hover { background: #1a43ba; }
 .settings { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; margin: 16px 0; }
 .settings:first-child { margin-top: 0; }
+.field, select { max-width: 100%; }
 .field > label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
 .grow { flex: 1 1 280px; }
 .check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }

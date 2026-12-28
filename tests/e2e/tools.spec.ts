@@ -241,3 +241,12 @@ test('reads the example receipt and explains the model', async ({ page }) => {
   await page.locator('#indra-tiny').getByRole('link', { name: 'Try it: Image to text' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Image to text');
 });
+
+test('offers the small model where graphics acceleration is missing', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'gpu', { get: () => undefined }));
+  await page.setViewportSize({ width: 360, height: 700 });
+  await page.goto('/speech-to-text/');
+  await expect(page.getByLabel('Model')).toHaveValue('small');
+  await expect(page.getByLabel('Model').locator('option').first()).toBeDisabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});
