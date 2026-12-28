@@ -353,6 +353,19 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
+    slug: 'handwriting-font', group: 'Everyday', tags: ['Fun', 'Text'], icon: 'pen-line',
+    name: 'Turn your handwriting into a font',
+    summary: 'Draw each letter and install the font on your computer.',
+    title: 'Handwriting to font: make your own font free',
+    description: 'Draw your letters with a pen, finger or mouse and save them as a font file for Word and design apps. No upload.',
+    keywords: 'font maker, create font, handwriting font generator, otf, ttf, custom font, calligraphy, own handwriting, typeface, lettering',
+    help: [
+      { question: 'Do I have to draw every letter?', answer: 'No. Letters you skip use the other case if you drew it, so a font with only capitals works. Anything else falls back to another font.' },
+      { question: 'How do I use the font?', answer: 'Open the saved OTF file and choose Install. Restart Word or your design app to see it in the list.' },
+      { question: 'Can I finish later?', answer: 'Yes. Your letters stay in this browser on this device until you press Start over or clear your browser data.' },
+    ],
+  },
+  {
     slug: 'send-to-phone', group: 'Everyday', tags: ['Everyday', 'Privacy'], icon: 'smartphone',
     name: 'Send text to your phone',
     summary: 'Move text between a computer and a phone with a QR code.',

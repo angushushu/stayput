@@ -1,0 +1,25 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+import { BASELINE, CAP_LINE, CHARACTERS, MIDDLE_LINE, PAD_SIDE } from '../lib/handwriting';
+---
+<ToolPage slug="handwriting-font">
+  <div class="letters">
+    <div>
+      <p id="prompt" class="prompt" role="status"></p>
+      <svg id="pad" class="pad" viewBox={`0 0 ${PAD_SIDE} ${PAD_SIDE}`} role="img" aria-label="Space to draw one letter">
+        {[CAP_LINE, MIDDLE_LINE, BASELINE].map((y) => <line x1="0" x2={PAD_SIDE} y1={y} y2={y} class={y === BASELINE ? 'guide strong' : 'guide'} />)}
+        <text id="ghost" x={PAD_SIDE / 2} y={BASELINE} class="ghost" text-anchor="middle"></text>
+      </svg>
+      <div class="row"><button id="next" class="primary" type="button">Next letter</button><button id="undo" type="button">Undo</button><button id="clear" type="button">Clear</button></div>
+    </div>
+    <div class="keys" role="group" aria-label="Letters">{CHARACTERS.map((character) => <button type="button" data-letter={character} aria-pressed="false">{character}</button>)}</div>
+  </div>
+  <div class="field"><label for="sample">Try it</label><textarea id="sample" class="sample" rows="3" spellcheck="false">The quick brown fox jumps over the lazy dog</textarea></div>
+  <div class="settings">
+    <div class="field"><label for="name">Font name</label><input id="name" type="text" maxlength="30" value="My Handwriting" /></div>
+    <button id="save" class="primary" type="button">Save font</button>
+    <button id="restart" type="button">Start over</button>
+  </div>
+  <p class="status" role="status"></p>
+</ToolPage>
+<script>import '../scripts/handwriting-font';</script>

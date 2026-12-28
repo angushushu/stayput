@@ -10,7 +10,7 @@ const round = (value: number): number => Math.round(value * 100) / 100;
 /** The outline of one stroke as a closed shape. */
 export function strokeOutline(stroke: Stroke, size: number): [number, number][] {
   const isMouse = stroke.every(([, , pressure]) => pressure === NO_PRESSURE);
-  return getStroke(stroke.map((point) => [...point]), { size, thinning: 0.5, smoothing: 0.6, streamline: 0.4, simulatePressure: isMouse, last: true }) as [number, number][];
+  return getStroke(stroke.map((point) => [...point]), { size, thinning: 0.3, smoothing: 0.6, streamline: 0.4, simulatePressure: isMouse, last: true }) as [number, number][];
 }
 
 /** An SVG path to fill, not to draw as a line. */
