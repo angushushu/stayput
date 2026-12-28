@@ -39,6 +39,7 @@ async function recordFilm(page: Page): Promise<Buffer> {
 }
 
 test('trims, fits a size and saves a frame', async ({ page }) => {
+  test.setTimeout(120_000); // Without a graphics chip, the build server needs several slow tries.
   page.on('console', (message) => { if (message.type() === 'error') throw new Error(message.text()); });
   await page.goto('/edit-video/');
   const film = await recordFilm(page);
@@ -48,7 +49,11 @@ test('trims, fits a size and saves a frame', async ({ page }) => {
   await page.getByLabel('Start', { exact: true }).fill('0:02.5');
   await page.getByLabel('End', { exact: true }).fill('0:03.5');
   await page.getByLabel('Largest file').fill('0.3');
-  const [small] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save video' }).click()]);
+  const saved = page.waitForEvent('download', { timeout: 100_000 });
+  saved.catch(() => {}); // The status below says more about a failure.
+  await page.getByRole('button', { name: 'Save video' }).click();
+  await expect(page.locator('.status')).toContainText('Saved', { timeout: 90_000 });
+  const small = await saved;
   const bytes = await readFile(await small.path());
   expect(small.suggestedFilename()).toBe('film-edited.mp4');
   expect(bytes.length).toBeLessThanOrEqual(300_000);
