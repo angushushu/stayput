@@ -1,0 +1,8 @@
+---
+import Workbench from '../components/Workbench.astro';
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="remove-exif">
+  <Workbench accept="image/jpeg,image/png,image/webp" label="Choose photos" hint="or drop them here. JPG, PNG or WebP." />
+</ToolPage>
+<script>import '../scripts/remove-exif';</script>

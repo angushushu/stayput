@@ -1,0 +1,17 @@
+---
+interface Props {
+  accept?: string;
+  label?: string;
+  hint?: string;
+}
+const { accept = 'image/*', label = 'Choose images', hint = 'or drop them here' } = Astro.props;
+---
+<label class="drop" for="files">
+  <strong>{label}</strong>
+  <span>{hint}</span>
+  <input id="files" type="file" accept={accept} multiple />
+</label>
+<p class="status" role="status"></p>
+<ul class="results"></ul>
+<button class="clear" type="button" hidden>Clear all</button>
+<noscript><p>This tool needs JavaScript, because the work happens in your browser.</p></noscript>

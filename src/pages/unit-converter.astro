@@ -1,0 +1,37 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+import { UNIT_GROUPS } from '../lib/units';
+---
+<ToolPage slug="unit-converter">
+  <div class="settings">
+    <div class="field"><label for="group">Measure</label><select id="group">{Object.keys(UNIT_GROUPS).map((name) => <option>{name}</option>)}</select></div>
+    <div class="field"><label for="amount">Amount</label><input id="amount" type="number" step="any" value="1" /></div>
+    <div class="field"><label for="unit">Unit</label><select id="unit"></select></div>
+  </div>
+  <dl class="counts" id="converted"></dl>
+</ToolPage>
+<script>
+  import { convertUnit, UNIT_GROUPS } from '../lib/units';
+  import { element, find } from '../scripts/dom';
+
+  const group = find<HTMLSelectElement>(document, '#group');
+  const amount = find<HTMLInputElement>(document, '#amount');
+  const unit = find<HTMLSelectElement>(document, '#unit');
+  const converted = find<HTMLElement>(document, '#converted');
+  const unitsOf = (): string[] => Object.keys(UNIT_GROUPS[group.value] ?? {});
+  const format = (value: number): string => Number(value.toPrecision(8)).toLocaleString('en', { maximumSignificantDigits: 8 });
+
+  const update = (): void => {
+    const rows = amount.value === '' ? [] : unitsOf().filter((name) => name !== unit.value);
+    converted.replaceChildren(...rows.map((name) => element('div', {},
+      element('dt', { textContent: name }), element('dd', { textContent: format(convertUnit(Number(amount.value), unit.value, name)) }))));
+  };
+  const changeGroup = (): void => {
+    unit.replaceChildren(...unitsOf().map((name) => element('option', { textContent: name })));
+    update();
+  };
+  group.addEventListener('change', changeGroup);
+  amount.addEventListener('input', update);
+  unit.addEventListener('change', update);
+  changeGroup();
+</script>

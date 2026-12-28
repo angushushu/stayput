@@ -1,0 +1,63 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="qr-code">
+  <div class="settings">
+    <div class="field"><label for="kind">Type</label><select id="kind"><option value="text">Link or text</option><option value="wifi">Wi-Fi</option></select></div>
+    <div class="field grow" data-kind="text"><label for="content">Link or text</label><input id="content" class="wide" type="text" value="https://example.com" /></div>
+    <div class="field" data-kind="wifi" hidden><label for="ssid">Network name</label><input id="ssid" type="text" autocomplete="off" /></div>
+    <div class="field" data-kind="wifi" hidden><label for="key">Wi-Fi password</label><input id="key" type="text" autocomplete="off" /></div>
+  </div>
+  <img id="code" class="qr" alt="Your QR code" hidden />
+  <p class="status" role="status"></p>
+  <div class="row"><button id="png" class="primary" type="button">Save PNG</button><button id="svg" type="button">Save SVG</button></div>
+</ToolPage>
+<script>
+  import QRCode from 'qrcode';
+  import { decodeDataUrl } from '../lib/format';
+  import { find, saveBlob } from '../scripts/dom';
+
+  const field = (id: string): HTMLInputElement => find(document, `#${id}`);
+  const code = find<HTMLImageElement>(document, '#code');
+  const status = find<HTMLElement>(document, '.status');
+  const buttons = [find<HTMLButtonElement>(document, '#png'), find<HTMLButtonElement>(document, '#svg')] as const;
+  const options = { margin: 4, width: 1024 };
+
+  const escapeWifi = (value: string): string => value.replace(/([\\;,":])/g, '\\$1');
+  const isWifi = (): boolean => field('kind').value === 'wifi';
+  const content = (): string => {
+    if (!isWifi()) return field('content').value;
+    if (!field('ssid').value) return '';
+    const key = field('key').value;
+    return `WIFI:T:${key ? 'WPA' : 'nopass'};S:${escapeWifi(field('ssid').value)};${key ? `P:${escapeWifi(key)};` : ''};`;
+  };
+
+  const update = async (): Promise<void> => {
+    document.querySelectorAll<HTMLElement>('[data-kind]').forEach((node) => {
+      node.hidden = (node.dataset['kind'] === 'wifi') !== isWifi();
+    });
+    const text = content();
+    status.textContent = '';
+    try {
+      const svg = text ? await QRCode.toString(text, { ...options, type: 'svg' }) : '';
+      if (text !== content()) return;
+      if (code.src) URL.revokeObjectURL(code.src);
+      if (svg) code.src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+      code.hidden = !svg;
+    } catch {
+      code.hidden = true;
+      status.textContent = 'This is too long for a QR code. Try a shorter text or link.';
+    }
+    buttons.forEach((button) => { button.disabled = Boolean(code.hidden); });
+  };
+
+  find(document, '.settings').addEventListener('input', () => void update());
+  buttons[0].addEventListener('click', async () => {
+    const image = decodeDataUrl(await QRCode.toDataURL(content(), options));
+    if (image) saveBlob(new Blob([image.bytes], { type: image.type }), 'qr-code.png');
+  });
+  buttons[1].addEventListener('click', async () => {
+    saveBlob(new Blob([await QRCode.toString(content(), { ...options, type: 'svg' })], { type: 'image/svg+xml' }), 'qr-code.svg');
+  });
+  void update();
+</script>

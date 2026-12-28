@@ -1,0 +1,17 @@
+---
+import TextTool from '../components/TextTool.astro';
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="json-formatter">
+  <TextTool input="Your JSON" placeholder={'{"name": "Ann"}'}>
+    <div class="field"><label for="indent">Spacing</label>
+      <select id="indent"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="0">Minify</option></select>
+    </div>
+  </TextTool>
+</ToolPage>
+<script>
+  import { formatJson } from '../lib/data';
+  import { setupTextTool, valueOf } from '../scripts/text-tool';
+
+  setupTextTool((text, root) => formatJson(text, Number(valueOf(root, 'indent'))));
+</script>

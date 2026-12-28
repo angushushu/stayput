@@ -1,0 +1,12 @@
+---
+import FileList from '../components/FileList.astro';
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="images-to-pdf">
+  <FileList accept="image/*" label="Choose images" action="Make PDF">
+    <div class="settings"><div class="field"><label for="size">Page size</label>
+      <select id="size"><option value="a4">A4</option><option value="letter">US Letter</option><option value="fit">Same as picture</option></select>
+    </div></div>
+  </FileList>
+</ToolPage>
+<script>import '../scripts/images-to-pdf';</script>

@@ -1,0 +1,15 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="search-by-meaning">
+  <form>
+    <div class="field"><label for="input">Your text</label><textarea id="input" rows="10" placeholder="Paste a contract, article or notes"></textarea></div>
+    <div class="settings">
+      <div class="field grow"><label for="question">What are you looking for?</label><input id="question" class="wide" type="text" placeholder="Can I cancel early?" /></div>
+      <button class="primary">Search</button>
+    </div>
+  </form>
+  <p class="status" role="status"></p>
+  <ol class="passages"></ol>
+</ToolPage>
+<script>import '../scripts/search-by-meaning';</script>

@@ -1,0 +1,10 @@
+---
+import FileList from '../components/FileList.astro';
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="split-pdf">
+  <FileList accept="application/pdf" label="Choose a PDF" action="Save pages" isMultiple={false}>
+    <div class="settings"><div class="field"><label for="pages">Pages to keep</label><input id="pages" type="text" value="1" placeholder="1-3, 7, 9-" /></div></div>
+  </FileList>
+</ToolPage>
+<script>import '../scripts/split-pdf';</script>

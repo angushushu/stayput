@@ -1,0 +1,17 @@
+---
+import TextTool from '../components/TextTool.astro';
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="csv-to-json">
+  <TextTool input="Your data" placeholder={'name,city\nAnn,Oslo'}>
+    <div class="field"><label for="direction">Convert</label>
+      <select id="direction"><option value="json">CSV to JSON</option><option value="csv">JSON to CSV</option></select>
+    </div>
+  </TextTool>
+</ToolPage>
+<script>
+  import { csvToJson, jsonToCsv } from '../lib/data';
+  import { setupTextTool, valueOf } from '../scripts/text-tool';
+
+  setupTextTool((text, root) => (valueOf(root, 'direction') === 'json' ? csvToJson(text) : jsonToCsv(text)));
+</script>

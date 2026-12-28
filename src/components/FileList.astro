@@ -1,0 +1,18 @@
+---
+interface Props {
+  accept: string;
+  label: string;
+  action: string;
+  isMultiple?: boolean;
+}
+const { accept, label, action, isMultiple = true } = Astro.props;
+---
+<label class="drop" for="files">
+  <strong>{label}</strong>
+  <span>or drop {isMultiple ? 'them' : 'it'} here</span>
+  <input id="files" type="file" accept={accept} multiple={isMultiple} />
+</label>
+<ol class="files"></ol>
+<slot />
+<button class="primary run" type="button" disabled>{action}</button>
+<p class="status" role="status"></p>

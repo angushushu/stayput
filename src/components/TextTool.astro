@@ -1,0 +1,21 @@
+---
+interface Props {
+  input?: string;
+  output?: string;
+  placeholder: string;
+}
+const { input = 'Your text', output = 'Result', placeholder } = Astro.props;
+---
+<div class="settings"><slot /></div>
+<div class="panes">
+  <div class="field">
+    <label for="input">{input}</label>
+    <textarea id="input" rows="12" spellcheck="false" placeholder={placeholder}></textarea>
+  </div>
+  <div class="field">
+    <label for="output">{output}</label>
+    <textarea id="output" rows="12" spellcheck="false" readonly></textarea>
+  </div>
+</div>
+<p class="status" role="status"></p>
+<button class="primary copy" type="button">Copy result</button>

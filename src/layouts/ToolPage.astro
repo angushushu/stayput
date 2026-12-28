@@ -1,0 +1,32 @@
+---
+import AdSlot from '../components/AdSlot.astro';
+import ToolLink from '../components/ToolLink.astro';
+import { SITE } from '../data/site';
+import { toolBySlug, TOOLS } from '../data/tools';
+import Base from './Base.astro';
+
+interface Props {
+  slug: string;
+}
+const tool = toolBySlug(Astro.props.slug);
+const related = TOOLS.filter((other) => other.group === tool.group && other !== tool).slice(0, 4);
+---
+<Base title={`${tool.title} | ${SITE.name}`} description={tool.description}>
+  <div class="page">
+    <h1>{tool.name}</h1>
+    <p class="lead">{tool.summary}</p>
+    <div class="tool" data-tool={tool.slug}><slot /></div>
+    {tool.download && (
+      <p class="hint">The first use downloads about {tool.download}. Your browser keeps it for next time. Your files are not uploaded.</p>
+    )}
+    <AdSlot />
+    <section class="help">
+      {tool.help.map(({ question, answer }) => (<><h2>{question}</h2><p>{answer}</p></>))}
+      <slot name="credit" />
+    </section>
+    <section>
+      <h2>Related tools</h2>
+      <ul class="tiles">{related.map((other) => <ToolLink tool={other} />)}</ul>
+    </section>
+  </div>
+</Base>

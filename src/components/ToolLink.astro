@@ -1,0 +1,17 @@
+---
+import { href } from '../data/site';
+import type { Tool } from '../data/tools';
+import Icon from './Icon.astro';
+
+interface Props {
+  tool: Tool;
+}
+const { tool } = Astro.props;
+---
+<li data-slug={tool.slug}>
+  <a class="tile" href={href(tool.slug)}>
+    <Icon name={tool.icon} />
+    <strong>{tool.name}</strong>
+    <span>{tool.summary}</span>
+  </a>
+</li>

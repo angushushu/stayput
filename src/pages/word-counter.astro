@@ -1,0 +1,25 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+
+const counts = { words: 'Words', characters: 'Characters', charactersNoSpaces: 'Without spaces', sentences: 'Sentences', paragraphs: 'Paragraphs', reading: 'Reading time' };
+---
+<ToolPage slug="word-counter">
+  <dl class="counts">{Object.entries(counts).map(([id, label]) => <div><dt>{label}</dt><dd id={id}>0</dd></div>)}</dl>
+  <div class="field"><label for="input">Your text</label><textarea id="input" rows="12" placeholder="Type or paste text"></textarea></div>
+</ToolPage>
+<script>
+  import { countText } from '../lib/text';
+  import { find } from '../scripts/dom';
+
+  const input = find<HTMLTextAreaElement>(document, '#input');
+  const update = (): void => {
+    const { readingMinutes, ...counts } = countText(input.value);
+    const reading = readingMinutes === 0 ? '0 min' : readingMinutes < 1 ? 'under 1 min' : `${Math.round(readingMinutes)} min`;
+    for (const [id, value] of Object.entries({ ...counts, reading })) {
+      const target = document.getElementById(id);
+      if (target) target.textContent = value.toLocaleString('en');
+    }
+  };
+  input.addEventListener('input', update);
+  update();
+</script>

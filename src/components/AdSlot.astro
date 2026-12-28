@@ -1,0 +1,5 @@
+---
+import { SITE } from '../data/site';
+---
+{/* Fixed height, so a late-loading ad cannot push the page around. */}
+{SITE.areAdsEnabled && <aside class="ad" aria-label="Advertisement"></aside>}

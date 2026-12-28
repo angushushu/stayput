@@ -1,0 +1,10 @@
+---
+import { href } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page does not exist." isIndexed={false}>
+  <article class="page prose">
+    <h1>This page does not exist</h1>
+    <p><a href={href()}>See all tools</a></p>
+  </article>
+</Base>

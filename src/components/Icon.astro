@@ -1,0 +1,10 @@
+---
+import { readFileSync } from 'node:fs';
+
+interface Props {
+  name: string;
+}
+const svg = readFileSync(`node_modules/lucide-static/icons/${Astro.props.name}.svg`, 'utf8');
+const paths = svg.slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>'));
+---
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" set:html={paths} />

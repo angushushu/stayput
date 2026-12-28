@@ -1,0 +1,19 @@
+---
+import TextTool from '../components/TextTool.astro';
+import ToolPage from '../layouts/ToolPage.astro';
+
+const styles = { sentence: 'Sentence case', title: 'Title Case', upper: 'UPPER CASE', lower: 'lower case', camel: 'camelCase', snake: 'snake_case', kebab: 'kebab-case' };
+---
+<ToolPage slug="change-case">
+  <TextTool placeholder="Type or paste text">
+    <div class="field"><label for="style">Change to</label>
+      <select id="style">{Object.entries(styles).map(([value, label]) => <option value={value}>{label}</option>)}</select>
+    </div>
+  </TextTool>
+</ToolPage>
+<script>
+  import { changeCase, type CaseStyle } from '../lib/text';
+  import { setupTextTool, valueOf } from '../scripts/text-tool';
+
+  setupTextTool((text, root) => changeCase(text, valueOf(root, 'style') as CaseStyle));
+</script>

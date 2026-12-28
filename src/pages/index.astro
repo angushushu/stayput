@@ -1,0 +1,31 @@
+---
+import Icon from '../components/Icon.astro';
+import ToolLink from '../components/ToolLink.astro';
+import { SITE } from '../data/site';
+import { GROUPS, TOOLS } from '../data/tools';
+import Base from '../layouts/Base.astro';
+---
+<Base title={`${SITE.name}: ${SITE.title.toLowerCase()}`} description={SITE.description}>
+  <div class="home">
+    <h1>{SITE.title}</h1>
+    <form id="search-form" role="search">
+      <Icon name="search" />
+      <input id="search" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off" />
+    </form>
+    <p id="search-status" class="sr-only" role="status"></p>
+    <ul id="results" class="tiles"></ul>
+    <div id="empty" hidden>
+      <p>No tool matches those words.</p>
+      <button id="smart" type="button">Search by meaning (downloads 37 MB once)</button>
+    </div>
+    <div id="groups">
+      {GROUPS.map((group) => (
+        <section>
+          <h2>{group}</h2>
+          <ul class="tiles">{TOOLS.filter((tool) => tool.group === group).map((tool) => <ToolLink tool={tool} />)}</ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+<script>import '../scripts/home';</script>

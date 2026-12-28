@@ -1,0 +1,32 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="equation-solver">
+  <div class="field"><label for="equation">Equation</label><input id="equation" class="wide" type="text" autocomplete="off" spellcheck="false" value="x^2 - 5x + 6 = 0" /></div>
+  <output id="answer" for="equation"></output>
+</ToolPage>
+<script>
+  import { solve } from '../lib/polynomial';
+  import { describeError, find } from '../scripts/dom';
+
+  const input = find<HTMLInputElement>(document, '#equation');
+  const answer = find<HTMLOutputElement>(document, '#answer');
+  const update = (): void => {
+    try {
+      const { kind, roots } = solve(input.value);
+      const letter = /[a-z]/i.exec(input.value)?.[0] ?? '';
+      answer.textContent = {
+        value: `= ${roots[0]}`,
+        roots: roots.map((root) => `${letter} = ${root}`).join('\n'),
+        all: 'True for every number.',
+        none: 'No number makes this true.',
+      }[kind];
+      answer.classList.remove('error');
+    } catch (error) {
+      answer.textContent = input.value.trim() ? describeError(error) : '';
+      answer.classList.add('error');
+    }
+  };
+  input.addEventListener('input', update);
+  update();
+</script>

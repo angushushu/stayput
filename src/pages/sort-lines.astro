@@ -1,0 +1,26 @@
+---
+import TextTool from '../components/TextTool.astro';
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="sort-lines">
+  <TextTool input="Your list" placeholder="One item per line">
+    <div class="field"><label for="order">Order</label>
+      <select id="order">
+        <option value="az">A to Z</option><option value="za">Z to A</option><option value="length">Shortest first</option>
+        <option value="reverse">Reverse</option><option value="shuffle">Shuffle</option><option value="keep">Keep order</option>
+      </select>
+    </div>
+    <label class="check"><input id="unique" type="checkbox" /> Remove duplicates</label>
+    <label class="check"><input id="trim" type="checkbox" checked /> Remove blank lines and extra spaces</label>
+    <label class="check"><input id="case" type="checkbox" checked /> Ignore capitals</label>
+  </TextTool>
+</ToolPage>
+<script>
+  import { sortLines, type SortOptions } from '../lib/text';
+  import { isChecked, setupTextTool, valueOf } from '../scripts/text-tool';
+
+  setupTextTool((text, root) => sortLines(text, {
+    order: valueOf(root, 'order') as SortOptions['order'],
+    isUnique: isChecked(root, 'unique'), isTrimmed: isChecked(root, 'trim'), ignoreCase: isChecked(root, 'case'),
+  }));
+</script>

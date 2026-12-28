@@ -1,0 +1,6 @@
+---
+import FileList from '../components/FileList.astro';
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="merge-pdf"><FileList accept="application/pdf" label="Choose PDF files" action="Merge" /></ToolPage>
+<script>import '../scripts/merge-pdf';</script>
