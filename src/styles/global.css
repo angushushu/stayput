@@ -139,6 +139,30 @@ output { display: block; margin: 14px 0; padding: 14px; min-height: 58px; border
 .stamp { width: 300px; max-width: 100%; display: block; margin: 16px 0; border-radius: 10px; background: repeating-conic-gradient(#e4e4e7 0 25%, #fff 0 50%) 0 0 / 20px 20px; }
 input[type='color'] { width: 64px; padding: 4px; }
 video { width: 100%; max-height: 420px; border-radius: 10px; background: #000; }
+.pad { display: block; width: 100%; margin: 10px 0; color: #16213e; background: #fff; border: 1px solid var(--line); border-radius: 10px; touch-action: none; cursor: crosshair; }
+.toolbar { position: sticky; top: 0; z-index: 3; padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.toolbar .row { flex-wrap: nowrap; overflow-x: auto; }
+.toolbar button { flex: none; padding: 6px 12px; min-height: 38px; }
+.toolbar .settings { margin: 8px 0 0; align-items: center; gap: 12px; }
+.toolbar .field { display: flex; align-items: center; gap: 8px; }
+.toolbar input, .toolbar select { min-height: 38px; height: 38px; }
+.toolbar .field > label { margin: 0; }
+.toolbar .hint { margin: 8px 0 0; }
+.sheet { position: relative; margin: 16px 0; border: 1px solid var(--line); background: #fff; container-type: inline-size; }
+.sheet canvas { display: block; width: 100%; }
+.adding .sheet { cursor: crosshair; }
+.adding .sheet canvas { touch-action: manipulation; }
+.mark { position: absolute; cursor: move; touch-action: none; border-radius: 2px; }
+.mark:hover, .mark:focus, .mark:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+.mark > svg, .mark > img, .marker { display: block; width: 100%; height: 100%; }
+.marker { background: #ffe633; mix-blend-mode: multiply; }
+.mark-highlight { mix-blend-mode: multiply; }
+.mark input { display: block; padding: 0; border: 0; min-width: 2em; min-height: 0; background: none; border-radius: 0; font-family: Helvetica, Arial, sans-serif; line-height: 1.2; field-sizing: content; }
+.mark input:focus { outline: none; }
+.mark-remove { display: none; position: absolute; right: -16px; top: -40px; width: 32px; min-height: 32px; height: 32px; padding: 0; border-radius: 16px; line-height: 1; }
+.mark-corner { display: none; position: absolute; right: -12px; bottom: -12px; width: 22px; height: 22px; border-radius: 11px; background: var(--blue); border: 3px solid #fff; cursor: nwse-resize; }
+.mark:focus .mark-remove, .mark:focus-within .mark-remove { display: flex; }
+.mark:focus .mark-corner, .mark:focus-within .mark-corner { display: block; }
 .ad { min-height: 280px; margin-top: 24px; }
 
 @media (max-width: 600px) { .panes { grid-template-columns: 1fr; } }

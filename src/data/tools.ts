@@ -134,6 +134,19 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
+    slug: 'sign-pdf', group: 'PDF', tags: ['PDF', 'Signing', 'Privacy'], icon: 'signature',
+    name: 'Sign or fill in a PDF',
+    summary: 'Draw a signature, type text, tick boxes and highlight.',
+    title: 'Sign a PDF online free, with no upload',
+    description: 'Draw your signature, fill in forms, tick boxes, highlight and add a stamp to a PDF, then save it. The file never leaves your browser.',
+    keywords: 'signature, esign, e-sign, fill form, fill out pdf, annotate, highlight, check box, checkmark, write on pdf, add text, edit pdf, autograph, stamp, initials',
+    help: [
+      { question: 'Does this signature count?', answer: 'A drawn signature is accepted for many everyday documents, but rules differ by country and document. This is a picture of your signature, not a certificate that proves who signed.' },
+      { question: 'Can I change the text already in the PDF?', answer: 'No. You can add things on top, but not edit what is there. Do not cover private details this way, because the words underneath stay in the file.' },
+      { question: 'What if the PDF already has a digital signature?', answer: 'Saving a changed copy breaks the check on the earlier signature. Ask the other person how they want you to sign.' },
+    ],
+  },
+  {
     slug: 'merge-pdf', group: 'PDF', tags: ['PDF'], icon: 'combine',
     name: 'Merge PDF files',
     summary: 'Join several PDFs into one, in the order you choose.',
@@ -177,7 +190,7 @@ export const TOOLS: readonly Tool[] = [
     description: 'Design a round, square or rectangular stamp with your own text and save it as a transparent PNG to place on documents.',
     keywords: 'seal, rubber stamp, signature stamp, logo, approved, paid, transparent png, company stamp, chop, name seal',
     help: [
-      { question: 'How do I put it on a PDF?', answer: 'Save the PNG, then add it as a picture to your PDF or document.' },
+      { question: 'How do I put it on a PDF?', answer: 'Save the PNG, open Sign or fill in a PDF, and choose Picture or stamp.' },
       { question: 'Is a stamp legally valid?', answer: 'That depends on your country and the document. Only make stamps for yourself or an organization you act for. Copying an official or government seal is a crime in many places.' },
     ],
   },

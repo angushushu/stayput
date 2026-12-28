@@ -1,0 +1,28 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+const tools = [['sign', 'Signature'], ['text', 'Text'], ['tick', 'Tick'], ['cross', 'Cross'], ['highlight', 'Highlight'], ['picture', 'Picture or stamp']];
+---
+<ToolPage slug="sign-pdf">
+  <label class="drop" for="files"><strong>Choose a PDF</strong><span>or drop it here</span><input id="files" type="file" accept="application/pdf" /></label>
+  <div id="editor" hidden>
+    <div class="toolbar">
+      <div class="row" role="group" aria-label="What to add">{tools.map(([id, name]) => <button type="button" data-add={id} aria-pressed="false">{name}</button>)}</div>
+      <div class="settings">
+        <div class="field"><label for="ink">Ink</label><input id="ink" type="color" value="#16213e" /></div>
+        <div class="field"><label for="size">Text size</label><select id="size">{[8, 10, 12, 14, 18, 24, 36].map((n) => <option selected={n === 12}>{n}</option>)}</select></div>
+        <button id="save" class="primary" type="button">Save PDF</button>
+      </div>
+      <p id="hint" class="hint" role="status"></p>
+      <button id="redraw" type="button" hidden>Draw a new signature</button>
+    </div>
+    <div id="pad-box" hidden>
+      <p class="hint">Draw your signature. It stays in this browser tab.</p>
+      <svg id="pad" class="pad" viewBox="0 0 600 200" role="img" aria-label="Space for your signature"></svg>
+      <div class="row"><button id="use" class="primary" type="button">Use this signature</button><button id="clear" type="button">Clear</button></div>
+    </div>
+    <input id="picture" type="file" accept="image/*" hidden />
+    <div id="sheets"></div>
+  </div>
+  <p class="status" role="status"></p>
+</ToolPage>
+<script>import '../scripts/sign-pdf';</script>

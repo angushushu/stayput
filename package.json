@@ -7,7 +7,9 @@
     "node": ">=22.23.4"
   },
   "scripts": {
+    "predev": "node scripts/copy-pdf-fonts.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/copy-pdf-fonts.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
@@ -27,6 +29,7 @@
     "papaparse": "^5.7.2",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438",
+    "perfect-freehand": "^1.2.3",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
