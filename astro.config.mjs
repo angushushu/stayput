@@ -2,7 +2,8 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
 // The deploy workflow sets both, so the same code works on github.io/<repo>/ and on a custom domain.
-const site = process.env.SITE_URL || 'http://localhost:8124';
+// GitHub reports http for custom domains behind Cloudflare, but the public address is https.
+const site = process.env.SITE_URL?.replace(/^http:/, 'https:') || 'http://localhost:8124';
 const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({
