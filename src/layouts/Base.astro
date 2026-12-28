@@ -12,10 +12,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const isHome = Astro.url.pathname === href();
 const icon = `${href()}favicon.svg`;
 
+// Workers made from a blob keep this policy, so they cannot make requests either.
 // connect-src 'none' makes the browser itself block uploads, which backs up the privacy claim.
 const csp = [
   "default-src 'none'", "script-src 'self'", "style-src 'self'", "font-src 'self'",
-  "img-src 'self' blob:", "media-src blob:", "connect-src 'none'", "base-uri 'none'", "form-action 'none'",
+  "img-src 'self' blob:", "media-src blob:", "worker-src 'self' blob:", "connect-src 'none'", "base-uri 'none'", "form-action 'none'",
 ].join('; ');
 ---
 <!doctype html>

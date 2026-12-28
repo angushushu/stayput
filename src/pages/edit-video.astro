@@ -1,0 +1,21 @@
+---
+import ToolPage from '../layouts/ToolPage.astro';
+---
+<ToolPage slug="edit-video">
+  <label class="drop" for="files"><strong>Choose a video</strong><span>or drop it here</span><input id="files" type="file" accept="video/*,.mkv,.mov" /></label>
+  <div id="editor" hidden>
+    <br />
+    <video id="player" controls playsinline></video>
+    <div class="row"><button id="mark-start" type="button">Start here</button><button id="mark-end" type="button">End here</button><button id="frame" type="button">Save this frame</button></div>
+    <div class="settings">
+      <div class="field"><label for="start">Start</label><input id="start" type="text" value="0:00" /></div>
+      <div class="field"><label for="end">End</label><input id="end" type="text" /></div>
+      <div class="field"><label for="side">Picture size</label><select id="side"><option value="">Keep</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></div>
+      <div class="field"><label for="target">Largest file (MB)</label><input id="target" type="number" min="0.1" step="any" placeholder="No limit" /></div>
+      <label class="check"><input id="silent" type="checkbox" /> Remove sound</label>
+    </div>
+    <div class="row"><button id="save" class="primary" type="button">Save video</button><button id="stop" type="button" hidden>Stop</button></div>
+  </div>
+  <p class="status" role="status"></p>
+</ToolPage>
+<script>import '../scripts/edit-video';</script>

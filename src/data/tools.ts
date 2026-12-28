@@ -195,6 +195,19 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
+    slug: 'edit-video', group: 'Video and sound', tags: ['Video'], icon: 'film',
+    name: 'Compress or trim a video',
+    summary: 'Hit a size limit, cut a clip or save a frame.',
+    title: 'Compress a video to 8 MB, 10 MB or 25 MB, or trim it',
+    description: 'Make a video small enough for email or chat, cut out a clip, lower the resolution or save a frame. Runs in your browser with no upload.',
+    keywords: 'video compressor, reduce video size, mp4, mov, webm, mkv, discord 10mb, email, whatsapp, trim, cut, clip, resize video, 720p, screenshot from video, extract frame, mute, remove sound, convert to mp4',
+    help: [
+      { question: 'How long does it take?', answer: 'Often less time than the video lasts, but it depends on your device. Keep the page open. For long or very large videos, a desktop program is a better choice.' },
+      { question: 'Why did the picture get smaller?', answer: 'When a size limit leaves too little data for the full picture, a smaller sharp picture looks better than a large blocky one.' },
+      { question: 'Which files can I open?', answer: 'Most MP4, MOV, WebM and MKV files. It depends on what your browser can play. The result is always MP4.' },
+    ],
+  },
+  {
     slug: 'edit-subtitles', group: 'Video and sound', tags: ['Video', 'Text'], icon: 'captions',
     name: 'Fix subtitle timing',
     summary: 'Shift, stretch, split or join SRT and VTT subtitles.',
