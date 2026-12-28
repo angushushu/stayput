@@ -1,0 +1,17 @@
+---
+import type { Model } from '../data/models';
+
+interface Props {
+  model: Model;
+}
+const { model } = Astro.props;
+---
+<p>{model.explanation}</p>
+<dl class="facts">
+  <div><dt>Made by</dt><dd>{model.maker}, {model.released}</dd></div>
+  <div><dt>Size</dt><dd>{model.size}</dd></div>
+  <div><dt>License</dt><dd>{model.license}</dd></div>
+  <div><dt>Good at</dt><dd>{model.goodAt}</dd></div>
+  <div><dt>Weak at</dt><dd>{model.weakAt}</dd></div>
+  <slot />
+</dl>

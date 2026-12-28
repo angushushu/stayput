@@ -1,4 +1,5 @@
 /** Shared behaviour for tools that turn each file into one result. */
+import { decodeDataUrl } from '../lib/format';
 import { acceptFiles, copyText, describeError, element, find, UserFacingError } from './dom';
 
 export interface JobResult {
@@ -9,6 +10,14 @@ export interface JobResult {
   downloadLabel?: string;
   /** Shown in a box with a Copy button. */
   text?: string;
+  /** The picture or recording that was read, so it can be compared with the text. */
+  original?: Blob;
+}
+
+/** A sample file. It is loaded as code, because the page is not allowed to make other requests. */
+export interface Example {
+  name: string;
+  load: () => Promise<{ default: string }>;
 }
 
 /** `report` shows progress, such as a model download. */
@@ -36,11 +45,17 @@ function renderResult({ name, notes, blob, text, downloadLabel = 'Download' }: J
   return item;
 }
 
+function renderOriginal(original: Blob, src: string): HTMLElement {
+  return original.type.startsWith('image/')
+    ? element('img', { src, alt: '' })
+    : element('audio', { src, controls: true });
+}
+
 const renderError = (name: string, message: string): HTMLLIElement =>
   element('li', { className: 'failed' },
     element('div', {}, element('strong', { textContent: name }), element('p', { textContent: message })));
 
-export function setupWorkbench(root: HTMLElement, job: Job): Workbench {
+export function setupWorkbench(root: HTMLElement, job: Job, example?: Example): Workbench {
   const status = find<HTMLElement>(root, '.status');
   const list = find<HTMLUListElement>(root, '.results');
   const clear = find<HTMLButtonElement>(root, '.clear');
@@ -65,7 +80,13 @@ export function setupWorkbench(root: HTMLElement, job: Job): Workbench {
       if (run !== currentRun) return;
       const url = result.blob ? URL.createObjectURL(result.blob) : null;
       if (url) urls = [...urls, url];
-      list.append(renderResult(result, url));
+      const item = renderResult(result, url);
+      if (result.original) {
+        const src = URL.createObjectURL(result.original);
+        urls = [...urls, src];
+        item.prepend(renderOriginal(result.original, src));
+      }
+      list.append(item);
       succeeded += 1;
     } catch (error) {
       if (run !== currentRun) return;
@@ -98,6 +119,23 @@ export function setupWorkbench(root: HTMLElement, job: Job): Workbench {
     clear.hidden = false;
     enqueue(added);
   };
+
+  if (example) {
+    const button = find<HTMLButtonElement>(root, '.example');
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      try {
+        const decoded = decodeDataUrl((await example.load()).default);
+        if (!decoded) throw new Error('The example is not a base64 data URL.');
+        add([new File([decoded.bytes], example.name, { type: decoded.type })]);
+      } catch (error) {
+        console.error(error);
+        status.textContent = 'The example could not be loaded. Check your connection and try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
 
   clear.addEventListener('click', () => restart([]));
   acceptFiles(root, add);

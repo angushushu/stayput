@@ -1,14 +1,13 @@
-/** Runs the real models in the browser. Sample pictures come from the Transformers.js documentation. */
+/** Runs the real models in the browser. */
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 
-const SAMPLES = 'https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/';
 const LIMIT = { timeout: 150_000 };
 
 async function choose(page: Page, name: string, mimeType: string, buffer: Buffer): Promise<void> {
   await page.locator('#files').setInputFiles({ name, mimeType, buffer });
 }
-const sample = async (page: Page, name: string): Promise<Buffer> => (await page.request.get(SAMPLES + name)).body();
+const tryExample = (page: Page) => page.getByRole('button', { name: 'Try an example' }).click();
 
 for (const quality of ['fast', 'accurate']) {
   test(`transcribes speech (${quality})`, async ({ page }) => {
@@ -32,7 +31,7 @@ test('transcribes a microphone recording', async ({ page }) => {
 
 test('cuts a person out of a photo', async ({ page }) => {
   await page.goto('/remove-background/');
-  await choose(page, 'person.jpg', 'image/jpeg', await sample(page, 'portrait-of-woman_small.jpg'));
+  await tryExample(page);
   await expect(page.locator('.results img')).toBeVisible(LIMIT);
   const alpha = await page.locator('.results img').evaluate((image: HTMLImageElement) => {
     const canvas = Object.assign(document.createElement('canvas'), { width: image.naturalWidth, height: image.naturalHeight });
@@ -46,10 +45,17 @@ test('cuts a person out of a photo', async ({ page }) => {
   await page.screenshot({ path: 'test-results/cutout.png' });
 });
 
+test('transcribes the example and plays the original', async ({ page }) => {
+  await page.goto('/speech-to-text/');
+  await tryExample(page);
+  await expect(page.getByLabel('Text from speech.srt')).toHaveValue(/ask not what your country can do for you/i, LIMIT);
+  expect(await page.locator('.results audio').evaluate((audio: HTMLAudioElement) => audio.duration)).toBeCloseTo(11, 0);
+});
+
 test('labels a picture', async ({ page }) => {
   await page.goto('/image-labels/');
-  await choose(page, 'animal.jpg', 'image/jpeg', await sample(page, 'tiger.jpg'));
-  await expect(page.locator('.results')).toContainText(/tiger/i, LIMIT);
+  await tryExample(page);
+  await expect(page.locator('.results')).toContainText(/tabby/i, LIMIT);
 });
 
 test('finds a passage and a tool by meaning', async ({ page }) => {
@@ -58,6 +64,9 @@ test('finds a passage and a tool by meaning', async ({ page }) => {
   await page.getByLabel('What are you looking for?').fill('Can I cancel?');
   await page.getByRole('button', { name: 'Search' }).click();
   await expect(page.locator('.passages li').first()).toContainText('end this agreement early', LIMIT);
+
+  await tryExample(page);
+  await expect(page.locator('.passages li').first()).toContainText('60 days of written notice', LIMIT);
 
   await page.goto('/');
   await page.getByRole('searchbox').fill('dictaphone');

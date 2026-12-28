@@ -15,7 +15,7 @@ const icon = `${href()}favicon.svg`;
 // connect-src 'none' makes the browser itself block uploads, which backs up the privacy claim.
 const csp = [
   "default-src 'none'", "script-src 'self'", "style-src 'self'", "font-src 'self'",
-  "img-src 'self' blob:", "connect-src 'none'", "base-uri 'none'", "form-action 'none'",
+  "img-src 'self' blob:", "media-src blob:", "connect-src 'none'", "base-uri 'none'", "form-action 'none'",
 ].join('; ');
 ---
 <!doctype html>
@@ -37,7 +37,7 @@ const csp = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <a class="logo" href={href()}>{SITE.name}</a>
-      {!isHome && <a href={href()}>All tools</a>}
+      <nav>{!isHome && <a href={href()}>All tools</a>}<a href={href('models')}>AI models</a></nav>
     </header>
     <main id="main"><slot /></main>
     <footer class="foot">

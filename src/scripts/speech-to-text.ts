@@ -25,14 +25,14 @@ async function decodeAudio(file: File): Promise<Float32Array> {
 const { add } = setupWorkbench(root, async (file, report) => {
   const audio = await decodeAudio(file);
   const { text, cues } = await transcribe({ audio, model: quality.value, language: language.value }, report);
-  if (!text) return { name: file.name, notes: ['No speech was found.'] };
+  if (!text) return { name: file.name, original: file, notes: ['No speech was found.'] };
   return {
     name: `${file.name.replace(/\.[^.]*$/, '')}.srt`,
-    notes: [], text,
+    notes: [], text, original: file,
     blob: new Blob([toSrt(cues)], { type: 'application/x-subrip' }),
     downloadLabel: 'Save subtitles (SRT)',
   };
-});
+}, { name: 'speech.wav', load: () => import('../assets/examples/speech.wav?inline') });
 
 let recorder: MediaRecorder | null = null;
 

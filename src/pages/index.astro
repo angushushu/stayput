@@ -5,9 +5,10 @@ import { SITE } from '../data/site';
 import { GROUPS, TOOLS } from '../data/tools';
 import Base from '../layouts/Base.astro';
 ---
-<Base title={`${SITE.name}: ${SITE.title.toLowerCase()}`} description={SITE.description}>
+<Base title={`${SITE.name}: ${SITE.title}`} description={SITE.description}>
   <div class="home">
     <h1>{SITE.title}</h1>
+    <p class="tagline">{SITE.tagline}</p>
     <form id="search-form" role="search">
       <Icon name="search" />
       <input id="search" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off" />

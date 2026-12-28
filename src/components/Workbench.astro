@@ -3,14 +3,17 @@ interface Props {
   accept?: string;
   label?: string;
   hint?: string;
+  /** Offers a sample file. The script must pass the same example to setupWorkbench. */
+  hasExample?: boolean;
 }
-const { accept = 'image/*', label = 'Choose images', hint = 'or drop them here' } = Astro.props;
+const { accept = 'image/*', label = 'Choose images', hint = 'or drop them here', hasExample = false } = Astro.props;
 ---
 <label class="drop" for="files">
   <strong>{label}</strong>
   <span>{hint}</span>
   <input id="files" type="file" accept={accept} multiple />
 </label>
+{hasExample && <button class="example" type="button">Try an example</button>}
 <p class="status" role="status"></p>
 <ul class="results"></ul>
 <button class="clear" type="button" hidden>Clear all</button>

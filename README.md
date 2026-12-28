@@ -1,6 +1,6 @@
 # Stayput
 
-Everyday file, text and AI tools that run entirely in the browser. Built with Astro, hosted as static files.
+Small open-source AI models and everyday tools that run entirely in the browser. Built with Astro, hosted as static files.
 
 ## Commands
 
@@ -28,20 +28,21 @@ The workflow works out the address and base path itself, including for a custom 
    - `Workbench`: each file gives one result
    - `FileList`: an ordered list of files gives one result
    - `TextTool`: text in, text out
+4. For a "Try an example" button, put the file in `src/assets/examples/`, note its source and license there,
+   and copy how `src/scripts/image-labels.ts` loads it.
 
 ## AI models
 
 Nothing loads until a tool is used. The runtime (14 MB) is served by this site and shared by every AI tool.
 
-| Tool | Model | Size | From |
-|---|---|---|---|
-| Image to text | `datalab-to/indra-tiny` | 0.5 MB | this site (`src/assets/ocr/`) |
-| Speech to text | `onnx-community/whisper-tiny`, `Xenova/whisper-base` | 41 MB, 77 MB | Hugging Face |
-| Remove background | `Xenova/modnet` | 7 MB | Hugging Face |
-| Label an image | `onnx-community/mobilenetv4_conv_small.e2400_r224_in1k` (fp16) | 8 MB | Hugging Face |
-| Search by meaning | `Xenova/all-MiniLM-L6-v2` | 23 MB | Hugging Face |
+To add or change a model:
 
-Versions are fixed in `src/workers/ai.worker.ts`. Run `npm run test:ai` after changing one: the 8-bit
+1. Fix its exact version in `src/workers/ai.worker.ts`.
+2. Describe it in `src/data/models.ts`. The model card on the tool page and the `/models/` page come from there.
+3. Run it, and write what really happened in `tested`. Update `LAST_TESTED`.
+4. Check that its license allows commercial use if the site is going to show ads.
+
+Run `npm run test:ai` every time: the 8-bit
 versions of the small image classifiers load without errors but give nonsense answers.
 
 ## Before turning on ads

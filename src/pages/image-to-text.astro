@@ -4,7 +4,7 @@ import { href } from '../data/site';
 import ToolPage from '../layouts/ToolPage.astro';
 ---
 <ToolPage slug="image-to-text">
-  <Workbench label="Choose images" />
-  <p slot="credit">Uses the <a href="https://github.com/datalab-to/indra">Indra Tiny</a> models by Datalab under the <a href={`${href()}licenses/indra-ocr.txt`}>Apache 2.0 license</a>.</p>
+  <Workbench label="Choose images" hasExample />
+  <p slot="credit">Indra Tiny is used under the <a href={`${href()}licenses/indra-ocr.txt`}>Apache 2.0 license</a>.</p>
 </ToolPage>
 <script>import '../scripts/image-to-text';</script>

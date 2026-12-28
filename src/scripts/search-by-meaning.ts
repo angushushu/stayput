@@ -11,6 +11,17 @@ const question = find<HTMLInputElement>(root, '#question');
 const status = find<HTMLElement>(root, '.status');
 const list = find<HTMLOListElement>(root, '.passages');
 const button = find<HTMLButtonElement>(root, '.primary');
+const EXAMPLE = {
+  question: 'Can I leave before the year is over?',
+  text: [
+    'Rent of $1,450 is due on the first day of each month. A payment more than five days late adds a fee of $50.',
+    'The tenant pays a deposit of one month of rent. It is returned within 30 days of moving out, less the cost of any damage.',
+    'Either party may end this agreement early by giving 60 days of written notice.',
+    'One cat or small dog is allowed. Other animals need written permission from the landlord.',
+    'The landlord repairs the heating, plumbing and electrics. The tenant replaces light bulbs and keeps the drains clear.',
+    'The landlord may enter the home for repairs after giving 24 hours of notice, except in an emergency.',
+  ].join('\n\n'),
+};
 let index: { text: string; passages: string[]; vectors: number[][] } | null = null;
 
 const report = (message: string): void => { status.textContent = message; };
@@ -24,6 +35,12 @@ async function readText(): Promise<NonNullable<typeof index>> {
   index = { text: text.value, passages, vectors: await embed(passages, report) };
   return index;
 }
+
+find(root, '.example').addEventListener('click', () => {
+  text.value = EXAMPLE.text;
+  question.value = EXAMPLE.question;
+  find<HTMLFormElement>(root, 'form').requestSubmit(button);
+});
 
 find(root, 'form').addEventListener('submit', async (event) => {
   event.preventDefault();

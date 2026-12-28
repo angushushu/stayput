@@ -11,5 +11,5 @@ const call = createWorkerClient(() => new Worker(new URL('../workers/ocr.worker.
 setupWorkbench(toolRoot(), async (file, report) => {
   const { data, width, height } = await readPixels(file, MAX_SIDE, '#fff');
   const text = await call<string>('read', grayFromRgba(data, width, height), report);
-  return text ? { name: file.name, notes: [], text } : { name: file.name, notes: ['No readable text was found in this image.'] };
-});
+  return { name: file.name, original: file, ...(text ? { notes: [], text } : { notes: ['No readable text was found in this image.'] }) };
+}, { name: 'receipt.png', load: () => import('../assets/examples/receipt.png?inline') });

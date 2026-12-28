@@ -1,7 +1,9 @@
 ---
 import AdSlot from '../components/AdSlot.astro';
+import ModelFacts from '../components/ModelFacts.astro';
 import ToolLink from '../components/ToolLink.astro';
-import { SITE } from '../data/site';
+import { modelsFor } from '../data/models';
+import { href, SITE } from '../data/site';
 import { toolBySlug, TOOLS } from '../data/tools';
 import Base from './Base.astro';
 
@@ -9,6 +11,7 @@ interface Props {
   slug: string;
 }
 const tool = toolBySlug(Astro.props.slug);
+const models = modelsFor(tool.slug);
 const related = TOOLS.filter((other) => other.group === tool.group && other !== tool).slice(0, 4);
 ---
 <Base title={`${tool.title} | ${SITE.name}`} description={tool.description}>
@@ -22,8 +25,14 @@ const related = TOOLS.filter((other) => other.group === tool.group && other !== 
     <AdSlot />
     <section class="help">
       {tool.help.map(({ question, answer }) => (<><h2>{question}</h2><p>{answer}</p></>))}
-      <slot name="credit" />
     </section>
+    {models.length > 0 && (
+      <section class="help">
+        <h2>{models.length > 1 ? 'The AI models behind this tool' : 'The AI model behind this tool'}</h2>
+        {models.map((model) => (<div class="model"><h3>{model.name}</h3><ModelFacts model={model} /><p><a href={`${href('models')}#${model.id}`}>See how it did in our tests</a></p></div>))}
+        <slot name="credit" />
+      </section>
+    )}
     <section>
       <h2>Related tools</h2>
       <ul class="tiles">{related.map((other) => <ToolLink tool={other} />)}</ul>
